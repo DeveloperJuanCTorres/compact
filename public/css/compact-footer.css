@@ -1,0 +1,381 @@
+.cf-footer {
+    --cf-orange: #ff791b;
+    --cf-navy: #091e2c;
+    --cf-muted: #b7c9d4;
+    background: var(--cf-navy);
+    color: var(--cf-muted);
+    font-size: 14px;
+    line-height: 1.65;
+    overflow: hidden;
+    width: 100%;
+    margin: 0
+}
+
+.cf-footer * {
+    box-sizing: border-box
+}
+
+.cf-footer a {
+    text-decoration: none;
+    color: inherit;
+    transition: color .2s, background .2s, transform .2s, border-color .2s
+}
+
+.cf-footer a:hover {
+    color: var(--cf-orange);
+    text-decoration: none
+}
+
+.cf-footer a:focus-visible,
+.cf-footer button:focus-visible {
+    outline: 2px solid var(--cf-orange);
+    outline-offset: 4px
+}
+
+.cf-wrap {
+    width: 100%;
+    padding-inline: clamp(20px, 3.35vw, 80px);
+    margin: auto
+}
+
+.cf-cta {
+    background: #102b3a;
+    border-bottom: 1px solid #ffffff18;
+    position: relative;
+    isolation: isolate
+}
+
+.cf-cta:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: repeating-linear-gradient(125deg, transparent 0 36px, #ffffff04 36px 37px);
+    mask-image: linear-gradient(90deg, transparent, black)
+}
+
+.cf-cta-inner,
+.cf-cta-copy {
+    display: flex;
+    align-items: center;
+    gap: 24px
+}
+
+.cf-cta-inner {
+    justify-content: space-between;
+    padding-block: 34px
+}
+
+.cf-cta-icon {
+    display: grid;
+    place-items: center;
+    width: 66px;
+    height: 66px;
+    flex: none;
+    border: 1px solid #ff791b55;
+    border-radius: 16px;
+    background: #ff791b12;
+    color: var(--cf-orange);
+    font-size: 28px
+}
+
+.cf-kicker {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--cf-orange)
+}
+
+.cf-footer h2 {
+    font-size: clamp(22px, 2.2vw, 34px);
+    color: #fff;
+    margin: 4px 0 6px;
+    font-weight: 700;
+    letter-spacing: -.7px
+}
+
+.cf-footer p {
+    margin: 0
+}
+
+.cf-footer .cf-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: var(--cf-orange);
+    color: #091e2c;
+    padding: 15px 22px;
+    border-radius: 7px;
+    font-weight: 700;
+    white-space: nowrap
+}
+
+.cf-footer .cf-action:hover {
+    background: #ff963f;
+    color: #091e2c;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px #ff791b30
+}
+
+.cf-main {
+    padding-top: 58px
+}
+
+.cf-grid {
+    display: grid;
+    grid-template-columns: 1.35fr .85fr .85fr 1.15fr 1.25fr;
+    gap: clamp(20px, 3vw, 54px);
+    padding-bottom: 48px
+}
+
+.cf-logo {
+    max-width: 200px;
+    width: 100%;
+    height: auto;
+    margin-bottom: 22px
+}
+
+.cf-brand p {
+    max-width: 320px
+}
+
+.cf-footer h3 {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 23px;
+    position: relative;
+    padding-bottom: 12px
+}
+
+.cf-footer h3:after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 25px;
+    height: 2px;
+    background: var(--cf-orange)
+}
+
+.cf-links,
+.cf-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 12px
+}
+
+.cf-links a {
+    display: block;
+    width: fit-content
+}
+
+.cf-links a:hover {
+    transform: translateX(4px)
+}
+
+.cf-contact>a,
+.cf-contact>span {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    overflow-wrap: anywhere
+}
+
+.cf-contact i {
+    color: var(--cf-orange);
+    width: 16px;
+    flex: none
+}
+
+.cf-socials {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin-top: 24px
+}
+
+.cf-socials a,
+.cf-top {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #ffffff25;
+    border-radius: 8px;
+    color: white;
+    background: #ffffff08
+}
+
+.cf-socials a:hover,
+.cf-top:hover {
+    background: var(--cf-orange);
+    color: var(--cf-navy);
+    border-color: var(--cf-orange);
+    transform: translateY(-3px)
+}
+
+.cf-claims {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #ffffff25;
+    border-radius: 9px;
+    padding: 13px 10px;
+    color: white !important;
+    font-weight: 700
+}
+
+.cf-claims:hover {
+    border-color: var(--cf-orange)
+}
+
+.cf-claims img {
+    width: 38px;
+    object-fit: contain
+}
+
+.cf-claims small {
+    display: block;
+    color: var(--cf-muted);
+    font-weight: 400;
+    font-size: 11px
+}
+
+.cf-claims>i {
+    margin-left: auto;
+    color: var(--cf-orange)
+}
+
+.cf-legal {
+    margin-top: 18px;
+    font-size: 13px
+}
+
+.cf-footer .cf-ruc {
+    margin-top: 18px;
+    font-size: 12px;
+    color: var(--cf-muted)
+}
+
+.cf-bottom {
+    border-top: 1px solid #ffffff18;
+    padding: 22px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    font-size: 12px
+}
+
+.cf-bottom small {
+    font-size: 12px
+}
+
+.cf-bottom a {
+    color: var(--cf-orange)
+}
+
+.cf-bottom-right {
+    display: flex;
+    align-items: center;
+    gap: 20px
+}
+
+.cf-bottom-right img {
+    max-width: 220px;
+    width: 100%;
+    height: auto
+}
+
+.cf-top {
+    flex: none;
+    cursor: pointer;
+    transition: .2s
+}
+
+.cf-footer.cf-motion .cf-reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .55s ease, transform .55s ease;
+    transition-delay: var(--cf-delay, 0ms)
+}
+
+.cf-footer.cf-motion .cf-reveal.cf-visible,
+.cf-footer.cf-motion .cf-reveal:focus-within {
+    opacity: 1;
+    transform: none
+}
+
+@media(max-width:1199px) {
+    .cf-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr))
+    }
+}
+
+@media(max-width:767px) {
+    .cf-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 32px 20px
+    }
+
+    .cf-brand {
+        grid-column: 1/-1
+    }
+
+    .cf-cta-inner,
+    .cf-bottom {
+        flex-direction: column;
+        align-items: flex-start
+    }
+
+    .cf-cta-copy {
+        gap: 14px
+    }
+
+    .cf-cta-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 22px
+    }
+
+    .cf-main {
+        padding-top: 36px
+    }
+
+    .cf-footer .cf-action {
+        width: 100%
+    }
+}
+
+@media(max-width:480px) {
+    .cf-grid {
+        grid-template-columns: 1fr
+    }
+
+    .cf-brand {
+        grid-column: auto
+    }
+
+    .cf-bottom-right img {
+        max-width: 170px
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .cf-footer * {
+        transition: none !important;
+        animation: none !important
+    }
+
+    .cf-footer.cf-motion .cf-reveal {
+        opacity: 1;
+        transform: none
+    }
+}
+
+
+
+

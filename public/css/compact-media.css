@@ -1,0 +1,380 @@
+.cm-media {
+    --cm-orange: #ff791b;
+    --cm-dark: #091e2c;
+    position: relative;
+    background: radial-gradient(ellipse at 90% 0%, #19394a 0%, transparent 48%), #091e2c;
+    color: #fff;
+    padding: clamp(48px, 5vw, 90px) 0;
+    overflow: hidden;
+    font-family: inherit
+}
+
+.cm-media * {
+    box-sizing: border-box
+}
+
+.cm-shell {
+    width: 100%;
+    padding: 0 clamp(20px, 3.35vw, 72px);
+    margin: auto
+}
+
+.cm-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 36px
+}
+
+.cm-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--cm-orange);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px
+}
+
+.cm-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--cm-orange);
+    box-shadow: 0 0 0 5px #ff791b20;
+    animation: cm-pulse 2.4s infinite
+}
+
+.cm-heading h2,
+.cm-education h3 {
+    color: white;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+    margin: 16px 0;
+    font-size: clamp(30px, 3.3vw, 58px)
+}
+
+.cm-media em {
+    font-style: normal;
+    color: var(--cm-orange)
+}
+
+.cm-heading p,
+.cm-education p {
+    color: #b7c9d4;
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0
+}
+
+.cm-index {
+    color: #a8bdca;
+    font-size: 11px;
+    letter-spacing: 1.4px;
+    white-space: nowrap
+}
+
+.cm-index i {
+    color: var(--cm-orange);
+    margin-right: 8px
+}
+
+.cm-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(14px, 2vw, 30px);
+    max-width: 1250px;
+    margin: auto
+}
+
+.cm-card {
+    min-width: 0;
+    background: #102b3a;
+    border: 1px solid #ffffff20;
+    border-radius: 18px;
+    padding: 12px;
+    transition: transform .35s, box-shadow .35s, border-color .35s
+}
+
+.cm-card:hover,
+.cm-card:focus-within {
+    transform: translateY(-5px);
+    border-color: var(--cm-orange);
+    box-shadow: 0 18px 40px #0005
+}
+
+.cm-card-head,
+.cm-card-foot {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 4px 16px
+}
+
+.cm-social-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #ffffff0d;
+    color: var(--cm-accent);
+    font-size: 20px
+}
+
+.cm-card-head strong,
+.cm-card-head small {
+    display: block
+}
+
+.cm-card-head small {
+    color: #9fb5c4;
+    font-size: 11px
+}
+
+.cm-reel {
+    margin-left: auto;
+    color: #9fb5c4;
+    font-size: 10px;
+    letter-spacing: 1px
+}
+
+.cm-player,
+.cm-wide {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #050e15;
+    aspect-ratio: 9/16
+}
+
+.cm-player iframe,
+.cm-wide iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block
+}
+
+.cm-card-foot {
+    justify-content: space-between;
+    padding: 16px 4px 5px;
+    font-size: 11px;
+    color: #b7c9d4;
+    flex-wrap: wrap
+}
+
+.cm-card-foot a {
+    color: #ff9b53;
+    font-weight: 700
+}
+
+.cm-card-foot a:hover {
+    color: white
+}
+
+.cm-education {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: clamp(24px, 5vw, 80px);
+    align-items: center;
+    border: 1px solid #ffffff20;
+    border-radius: 20px;
+    background: linear-gradient(125deg, #153545, #0b202e);
+    padding: clamp(22px, 3vw, 52px)
+}
+
+.cm-education h3 {
+    font-size: clamp(28px, 3vw, 48px)
+}
+
+.cm-wide {
+    aspect-ratio: 16/9
+}
+
+.cm-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 24px;
+    padding: 14px 20px;
+    border-radius: 8px;
+    background: var(--cm-orange);
+    color: #091e2c;
+    font-weight: 800;
+    font-size: 13px;
+    transition: background .2s, transform .2s
+}
+
+.cm-cta:hover {
+    background: #ffa35d;
+    color: #091e2c;
+    text-decoration: none;
+    transform: translateY(-2px)
+}
+
+.cm-media a:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px
+}
+
+.cm-media.cm-animated .cm-reveal:not(.cm-visible) {
+    opacity: 0;
+    translate: 0 24px
+}
+
+.cm-media.cm-animated .cm-reveal {
+    transition: opacity .65s, translate .65s, transform .35s, border-color .35s, box-shadow .35s;
+    transition-delay: var(--cm-delay, 0ms)
+}
+
+@keyframes cm-pulse {
+    50% {
+        box-shadow: 0 0 0 9px #ff791b00
+    }
+}
+
+@media(max-width:767px) {
+    .cm-heading {
+        align-items: flex-start;
+        flex-direction: column
+    }
+
+    .cm-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+
+    .cm-education {
+        grid-template-columns: 1fr
+    }
+
+    .cm-index {
+        display: none
+    }
+}
+
+@media(max-width:520px) {
+    .cm-grid {
+        grid-template-columns: 1fr;
+        max-width: 360px
+    }
+
+    .cm-card {
+        padding: 10px
+    }
+
+    .cm-heading {
+        margin-bottom: 24px
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .cm-media * {
+        animation: none !important;
+        transition: none !important
+    }
+
+    .cm-media.cm-animated .cm-reveal {
+        opacity: 1 !important;
+        translate: none !important
+    }
+}
+
+
+
+/* ==========================================
+   COMPACT MEDIA - PREMIUM LIGHT EDITION
+========================================== */
+
+.cm-media {
+    background: #f3f5f7;
+    color: #091e2c;
+}
+
+/* Encabezado principal */
+
+.cm-media .cm-heading h2 {
+    color: #091e2c;
+}
+
+.cm-media .cm-heading p {
+    color: #647789;
+}
+
+.cm-media .cm-heading .cm-kicker,
+.cm-media .cm-heading em {
+    color: #b94e00;
+}
+
+.cm-media .cm-index {
+    color: #647789;
+}
+
+/* Tarjetas de redes sociales */
+
+.cm-media .cm-card {
+    background: #ffffff;
+    border: 1px solid #dfe5eb;
+    box-shadow: 0 5px 20px rgba(9, 30, 44, .04);
+}
+
+.cm-media .cm-card:hover {
+    border-color: #ff791b;
+    box-shadow: 0 18px 40px rgba(9, 30, 44, .12);
+    transform: translateY(-6px);
+}
+
+.cm-media .cm-card-head strong {
+    color: #091e2c;
+}
+
+.cm-media .cm-card-head small,
+.cm-media .cm-reel,
+.cm-media .cm-card-foot {
+    color: #647789;
+}
+
+.cm-media .cm-social-icon {
+    background: #f0f3f6;
+}
+
+.cm-media .cm-card-foot a {
+    color: #b94e00;
+}
+
+.cm-media .cm-card-foot a:hover {
+    color: #091e2c;
+}
+
+/* Compact Academy conserva el diseño oscuro */
+
+.cm-media .cm-education {
+    background: linear-gradient(
+        125deg,
+        #153545 0%,
+        #091e2c 100%
+    );
+
+    color: #ffffff;
+    border: 1px solid rgba(9, 30, 44, .1);
+    border-radius: 20px;
+    box-shadow: 0 20px 45px rgba(9, 30, 44, .12);
+}
+
+.cm-media .cm-education h3 {
+    color: #ffffff;
+}
+
+.cm-media .cm-education p {
+    color: #b7c9d4;
+}
+
+.cm-media a:focus-visible {
+    outline: 2px solid #ff791b;
+    outline-offset: 4px;
+}

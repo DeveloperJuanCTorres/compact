@@ -1,0 +1,489 @@
+/* ==========================================
+   COMPACT - WHY CHOOSE US PREMIUM
+   Grupo TyG Ingenieros
+   Version 1.0.0
+========================================== */
+
+.cwhy-section {
+    --cwhy-dark: #0c1e2b;
+    --cwhy-orange: #f5820b;
+    --cwhy-white: #ffffff;
+    --cwhy-muted: #b5c5d0;
+    --cwhy-border: rgba(255, 255, 255, .10);
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 85px 0;
+
+    background: linear-gradient(
+        135deg,
+        #0c1e2b 0%,
+        #142d3e 55%,
+        #0c1e2b 100%
+    );
+
+    color: var(--cwhy-white);
+}
+
+.cwhy-section * {
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   CONTENEDOR FULL WIDTH
+========================================== */
+
+.cwhy-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1920px;
+    padding: 0 clamp(20px, 3.5vw, 70px);
+    margin: 0 auto;
+}
+
+/* ==========================================
+   DECORACIÓN DE FONDO
+========================================== */
+
+.cwhy-decoration {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(
+            rgba(255, 255, 255, .025) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, .025) 1px,
+            transparent 1px
+        );
+
+    background-size: 55px 55px;
+}
+
+.cwhy-section::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: -200px;
+    right: -150px;
+    width: 550px;
+    height: 550px;
+    border-radius: 50%;
+    background: rgba(245, 130, 11, .06);
+    filter: blur(100px);
+    pointer-events: none;
+}
+
+/* ==========================================
+   ENCABEZADO
+========================================== */
+
+.cwhy-header {
+    max-width: 850px;
+    margin: 0 auto 50px;
+    text-align: center;
+}
+
+.cwhy-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    margin-bottom: 18px;
+
+    color: #ffa64e;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.cwhy-header h2 {
+    margin: 0 0 18px;
+    color: var(--cwhy-white);
+    font-size: clamp(30px, 3.5vw, 52px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -1.2px;
+}
+
+.cwhy-header h2 span {
+    color: var(--cwhy-orange);
+}
+
+.cwhy-header p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: var(--cwhy-muted);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* ==========================================
+   GRID DE VENTAJAS
+========================================== */
+
+.cwhy-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* ==========================================
+   TARJETAS
+========================================== */
+
+.cwhy-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    overflow: hidden;
+
+    min-width: 0;
+    min-height: 290px;
+    padding: 32px;
+
+    background: rgba(255, 255, 255, .035);
+    border: 1px solid var(--cwhy-border);
+    border-radius: 16px;
+
+    transition:
+        transform .3s ease,
+        background .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease;
+}
+
+.cwhy-card:hover {
+    transform: translateY(-7px);
+    background: rgba(255, 255, 255, .065);
+    border-color: rgba(245, 130, 11, .55);
+    box-shadow: 0 18px 35px rgba(0, 0, 0, .18);
+}
+
+/* Numeración decorativa */
+
+.cwhy-number {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+
+    color: rgba(255, 255, 255, .08);
+    font-size: 55px;
+    font-weight: 800;
+    line-height: 1;
+
+    transition: color .3s ease;
+}
+
+.cwhy-card:hover .cwhy-number {
+    color: rgba(245, 130, 11, .20);
+}
+
+/* Iconos */
+
+.cwhy-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 65px;
+    height: 65px;
+    margin-bottom: 26px;
+
+    background: var(--cwhy-orange);
+    color: var(--cwhy-dark);
+    border-radius: 14px;
+
+    font-size: 27px;
+
+    box-shadow: 0 8px 25px rgba(245, 130, 11, .15);
+
+    transition: transform .3s ease;
+}
+
+.cwhy-card:hover .cwhy-icon {
+    transform: scale(1.08);
+}
+
+/* Contenido */
+
+.cwhy-card h3 {
+    position: relative;
+    margin: 0 0 14px;
+
+    color: var(--cwhy-white);
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.cwhy-card p {
+    margin: 0 0 25px;
+
+    color: var(--cwhy-muted);
+    font-size: 14px;
+    line-height: 1.85;
+}
+
+/* Línea inferior animada */
+
+.cwhy-line {
+    width: 35px;
+    height: 3px;
+    margin-top: auto;
+
+    background: var(--cwhy-orange);
+    border-radius: 5px;
+
+    transition: width .3s ease;
+}
+
+.cwhy-card:hover .cwhy-line {
+    width: 75px;
+}
+
+/* ==========================================
+   LLAMADA A LA ACCIÓN
+========================================== */
+
+.cwhy-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    margin-top: 45px;
+    padding: 30px 35px;
+
+    background: rgba(255, 255, 255, .035);
+    border: 1px solid var(--cwhy-border);
+    border-left: 4px solid var(--cwhy-orange);
+    border-radius: 12px;
+}
+
+.cwhy-cta-content span {
+    display: block;
+    margin-bottom: 7px;
+
+    color: #ffa64e;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+}
+
+.cwhy-cta-content h3 {
+    margin: 0;
+    color: var(--cwhy-white);
+    font-size: clamp(19px, 2vw, 27px);
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* Botón */
+
+.cwhy-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    flex-shrink: 0;
+    min-height: 54px;
+    padding: 15px 24px;
+
+    background: var(--cwhy-orange);
+    color: var(--cwhy-dark) !important;
+    border: 1px solid var(--cwhy-orange);
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none !important;
+
+    transition:
+        background .25s ease,
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+.cwhy-button:hover {
+    background: #ff9a32;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(245, 130, 11, .25);
+}
+
+.cwhy-button:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 4px;
+}
+
+.cwhy-arrow {
+    margin-left: 5px;
+    transition: transform .25s ease;
+}
+
+.cwhy-button:hover .cwhy-arrow {
+    transform: translateX(4px);
+}
+
+/* ==========================================
+   RESPONSIVE - LAPTOP
+========================================== */
+
+@media (max-width: 1199px) {
+
+    .cwhy-grid {
+        gap: 18px;
+    }
+
+    .cwhy-card {
+        padding: 25px;
+    }
+
+    .cwhy-card h3 {
+        font-size: 19px;
+    }
+
+}
+
+/* ==========================================
+   RESPONSIVE - TABLET
+========================================== */
+
+@media (max-width: 991px) {
+
+    .cwhy-section {
+        padding: 65px 0;
+    }
+
+    .cwhy-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .cwhy-card {
+        min-height: 260px;
+        padding: 28px;
+    }
+
+    .cwhy-header {
+        margin-bottom: 35px;
+    }
+
+    .cwhy-cta {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 25px;
+    }
+
+}
+
+/* ==========================================
+   RESPONSIVE - MOBILE
+========================================== */
+
+@media (max-width: 575px) {
+
+    .cwhy-section {
+        padding: 45px 0;
+    }
+
+    .cwhy-container {
+        padding: 0 18px;
+    }
+
+    .cwhy-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .cwhy-header {
+        margin-bottom: 28px;
+    }
+
+    .cwhy-header h2 {
+        font-size: 30px;
+        letter-spacing: -.7px;
+    }
+
+    .cwhy-header p {
+        font-size: 14px;
+    }
+
+    .cwhy-eyebrow {
+        font-size: 10px;
+        letter-spacing: 1.4px;
+    }
+
+    .cwhy-card {
+        min-height: auto;
+        padding: 24px;
+        border-radius: 12px;
+    }
+
+    .cwhy-icon {
+        width: 55px;
+        height: 55px;
+        margin-bottom: 20px;
+        font-size: 23px;
+    }
+
+    .cwhy-card h3 {
+        font-size: 20px;
+    }
+
+    .cwhy-card p {
+        margin-bottom: 20px;
+    }
+
+    .cwhy-number {
+        font-size: 48px;
+    }
+
+    .cwhy-cta {
+        margin-top: 28px;
+        padding: 22px;
+        gap: 20px;
+    }
+
+    .cwhy-button {
+        width: 100%;
+        padding: 14px 18px;
+    }
+
+}
+
+/* ==========================================
+   ACCESIBILIDAD
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cwhy-card,
+    .cwhy-icon,
+    .cwhy-number,
+    .cwhy-line,
+    .cwhy-button,
+    .cwhy-arrow {
+        transition: none;
+    }
+
+    .cwhy-card:hover,
+    .cwhy-card:hover .cwhy-icon,
+    .cwhy-button:hover,
+    .cwhy-button:hover .cwhy-arrow {
+        transform: none;
+    }
+
+}

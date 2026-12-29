@@ -100,7 +100,7 @@ class HomeController extends Controller
             $products->where('name', 'like', "%{$search}%");
         }
 
-        $products = $products->paginate(6);
+        $products = $products->paginate(8);
 
         if ($request->ajax()) {
             return view('tienda.product-list', compact('products'))->render();
@@ -324,5 +324,25 @@ class HomeController extends Controller
         } catch (\Exception $e) {
             return response()->json(['status' => false, 'msg' => "Hubo un error al enviar, inténtalo de nuevo más tarde." . $e->getMessage()]);
         }
+    }
+
+    public function terminos()
+    {
+        $business = Company::find(1);
+        $nosotros = Field::find(1);
+        $categories = Taxonomy::whereHas('products', function ($query) {
+            $query->where('stock', '>', 0);
+        })->take(8)->get();
+        return view('terminos', compact('categories','business','nosotros'));
+    }
+
+    public function politicas()
+    {
+        $business = Company::find(1);
+        $nosotros = Field::find(1);
+        $categories = Taxonomy::whereHas('products', function ($query) {
+            $query->where('stock', '>', 0);
+        })->take(8)->get();
+        return view('politicas', compact('categories','business','nosotros'));
     }
 }

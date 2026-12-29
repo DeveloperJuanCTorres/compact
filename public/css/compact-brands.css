@@ -1,0 +1,276 @@
+/* =====================================================
+   COMPACT | BRANDS PREMIUM
+   ===================================================== */
+
+.compact-brands {
+    --brand-dark: #0b202e;
+    --brand-orange: #fa791b;
+    --brand-muted: #647787;
+    --brand-border: #e4e9ed;
+
+    position: relative;
+    width: 100%;
+    padding: 76px 0 58px;
+    background: #ffffff;
+    overflow: hidden;
+    border-bottom: 1px solid var(--brand-border);
+}
+
+/* Contenedor Full Width */
+
+.compact-brands-container {
+    width: 100%;
+    max-width: none;
+    padding: 0 clamp(20px, 3.35vw, 80px);
+    margin: 0 auto;
+}
+
+/* Encabezado */
+
+.compact-brands-header {
+    max-width: 760px;
+    margin: 0 auto 44px;
+    text-align: center;
+}
+
+.compact-brands-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-bottom: 14px;
+    color: #b9540b;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+}
+
+.compact-brands-header h2 {
+    margin: 0 0 14px;
+    color: var(--brand-dark);
+    font-size: clamp(27px, 2.4vw, 40px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -1.3px;
+}
+
+.compact-brands-header p {
+    margin: 0;
+    color: var(--brand-muted);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Carrusel */
+
+.compact-brands-carousel {
+    position: relative;
+    width: 100%;
+}
+
+.compact-brands-carousel:not(.owl-loaded) {
+    display: flex;
+    overflow-x: auto;
+    gap: 20px;
+}
+
+.compact-brands-carousel:not(.owl-loaded)
+.compact-brand-item {
+    flex: 0 0 180px;
+}
+
+.compact-brands-carousel .owl-stage {
+    display: flex;
+    align-items: center;
+}
+
+/* Marca individual */
+
+.compact-brand-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 128px;
+    padding: 22px 30px;
+    background: #ffffff;
+    transition: background 0.3s ease;
+}
+
+.compact-brand-item img {
+    display: block;
+    width: 100% !important;
+    max-width: 180px;
+    height: 76px;
+    object-fit: contain;
+
+    filter: grayscale(100%);
+    opacity: 0.65;
+
+    transition:
+        filter 0.35s ease,
+        opacity 0.35s ease,
+        transform 0.35s ease;
+}
+
+.compact-brand-item:hover img {
+    filter: grayscale(0%);
+    opacity: 1;
+    transform: scale(1.07);
+}
+
+/* Separadores */
+
+.compact-brands-carousel .owl-item {
+    border-right: 1px solid var(--brand-border);
+}
+
+/* Controles */
+
+.compact-brands-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 32px;
+}
+
+.compact-brands-controls button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background: #ffffff;
+    color: var(--brand-dark);
+    border: 1px solid var(--brand-border);
+    border-radius: 7px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.compact-brands-controls button:hover {
+    background: var(--brand-orange);
+    border-color: var(--brand-orange);
+    color: var(--brand-dark);
+}
+
+.compact-brands-controls button:focus-visible {
+    outline: 2px solid var(--brand-orange);
+    outline-offset: 3px;
+}
+
+.compact-brands-controls button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+/* Indicadores */
+
+.compact-brands-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.compact-brands-dots .owl-dot {
+    display: flex;
+    width: auto;
+    height: 24px;
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+.compact-brands-dots .owl-dot:hover {
+    background: transparent;
+}
+
+.compact-brands-dots .owl-dot span {
+    display: block;
+    width: 7px;
+    height: 7px;
+    background: #cbd4dc;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.compact-brands-dots .owl-dot.active span {
+    width: 25px;
+    background: var(--brand-orange);
+}
+
+.compact-brands-controls.is-hidden {
+    display: none;
+}
+
+/* Responsive */
+
+@media (max-width: 991px) {
+
+    .compact-brands {
+        padding: 56px 0 42px;
+    }
+
+    .compact-brand-item {
+        min-height: 110px;
+        padding: 18px 22px;
+    }
+
+    .compact-brand-item img {
+        height: 65px;
+    }
+}
+
+@media (max-width: 575px) {
+
+    .compact-brands {
+        padding: 42px 0 32px;
+    }
+
+    .compact-brands-header {
+        margin-bottom: 24px;
+    }
+
+    .compact-brands-header h2 {
+        font-size: 26px;
+        letter-spacing: -0.7px;
+    }
+
+    .compact-brands-header p {
+        font-size: 13px;
+    }
+
+    .compact-brands-eyebrow {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .compact-brand-item {
+        min-height: 100px;
+        padding: 15px;
+    }
+
+    .compact-brand-item img {
+        height: 55px;
+        filter: none;
+        opacity: 1;
+    }
+
+    .compact-brands-controls {
+        margin-top: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .compact-brands *,
+    .compact-brands *::before,
+    .compact-brands *::after {
+        transition: none !important;
+    }
+}

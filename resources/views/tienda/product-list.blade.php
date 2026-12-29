@@ -1,47 +1,99 @@
-<div class="col-12 pb-1">
-    <div class="d-flex align-items-center justify-content-between mb-4">
-     
-    </div>
-</div>
-@foreach($products as $product)
-<div class="col-lg-4 col-md-6 col-sm-12 pb-1">
-    <div class="product-item bg-light mb-4" style="border: 1px solid #ddd;border-radius: 10px;">
-        <div class="product-img position-relative overflow-hidden"
-            style="aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden;">
-            @php
-                $imagenes = json_decode($product->images)
-            @endphp
-            @if($imagenes)
-            <img class="img-fluid w-100" src="storage/{{$imagenes[0]}}" alt=""
-                style="width:100%; height:100%; object-fit:cover;">
+
+{{-- Resumen de resultados --}}
+<div class="cst-results-summary">
+
+    <div class="cst-results-info">
+
+        <span class="cst-results-label">
+            RESULTADOS DEL CATÁLOGO
+        </span>
+
+        <p>
+            @if($products->total() > 0)
+
+                Mostrando
+                <strong>{{ $products->firstItem() }}</strong>
+                -
+                <strong>{{ $products->lastItem() }}</strong>
+                de
+                <strong>{{ $products->total() }}</strong>
+                productos
+
             @else
-            <img class="img-fluid w-100" src="img/defectocompact.jpg" alt=""
-                style="width:100%; height:100%; object-fit:cover;">
+
+                No se encontraron productos
+
             @endif
-            <div class="product-action">
-                <input type="hidden" id="qty" value="1">
-                <a class="btn btn-outline-dark" href="{{route('product.detail', $product)}}">
-                    Detalle del producto
-                    <i class="fa fa-search"></i>                            
-                </a>
-            </div>
-        </div>
-        <div class="px-4 py-4">
-            <div class="d-flex  mb-1">
-                <small class="text-muted" style="font-size: 12px;">{{$product->taxonomy->name}}</small>
-            </div>
-            <a class="h6 text-decoration-none text-truncate" href="{{route('product.detail', $product)}}">{{ Str::limit($product->name, 30, '...') }}</a>
-            <div class="d-flex mt-2">
-                <h5>S/. {{$product->price}}</h5><h6 class="text-muted ml-2"><del>S/. {{$product->price*1.20}}</del></h6>
-            </div>  
-            <a class="btn btn-primary addcart w-100" href="javascript:void(0)" data-id="{{$product->id}}">
-                <i class="fa fa-shopping-cart"></i>
-                Agregar al carrito
-            </a>               
-        </div>
+        </p>
+
     </div>
+
+    <div class="cst-results-view">
+
+        <i class="fas fa-th-large" aria-hidden="true"></i>
+
+        <span>Vista catálogo</span>
+
+    </div>
+
 </div>
-@endforeach  
-<div class="col-12">
-    {{ $products->links('vendor.pagination.bootstrap-5') }}
-</div>
+
+{{-- Listado de productos --}}
+@if($products->count() > 0)
+
+    <div class="chp-grid cst-product-grid">
+
+        @foreach($products as $product)
+
+            <x-product-card :product="$product" />
+
+        @endforeach
+
+    </div>
+
+    {{-- Paginación --}}
+    @if($products->hasPages())
+
+        <div class="cst-pagination">
+
+            {{ $products->withQueryString()->links('vendor.pagination.bootstrap-5') }}
+
+        </div>
+
+    @endif
+
+@else
+
+    {{-- Estado sin resultados --}}
+    <div class="cst-empty">
+
+        <div class="cst-empty-icon">
+
+            <i class="fas fa-search" aria-hidden="true"></i>
+
+        </div>
+
+        <span class="cst-empty-label">
+            COMPACT CATÁLOGO
+        </span>
+
+        <h3>No encontramos productos</h3>
+
+        <p>
+            Intenta utilizar otras palabras de búsqueda
+            o modifica los filtros seleccionados.
+        </p>
+
+        <button type="button"
+                class="cst-empty-button"
+                data-reset-filters>
+
+            <i class="fas fa-redo" aria-hidden="true"></i>
+
+            Limpiar filtros
+
+        </button>
+
+    </div>
+
+@endif

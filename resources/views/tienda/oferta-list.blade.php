@@ -1,52 +1,235 @@
-<div class="col-12 pb-1">
-    <div class="d-flex align-items-center justify-content-between mb-4">
-     
-    </div>
-</div>
-@foreach($products as $product)
-    <div class="col-lg-3 col-md-4 col-sm-12 pb-1">
-        <div class="product-item bg-light mb-4" style="border: 1px solid #ddd;border-radius: 10px;">
-            <div class="product-img position-relative overflow-hidden"
-                style="aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden;">
-                @php
-                    $imagenes = json_decode($product->images)
-                @endphp
-                @if($imagenes)
-                <img class="img-fluid w-100" src="storage/{{$imagenes[0]}}" alt=""
-                    style="width:100%; height:100%; object-fit:cover;">
-                @else
-                <img class="img-fluid w-100" src="img/defectomaster.jpeg" alt=""
-                    style="width:100%; height:100%; object-fit:cover;">
-                @endif
-                <div class="product-action">
-                    <input type="hidden" id="qty" value="1">
-                    <a class="btn btn-outline-dark" href="{{route('product.detail', $product)}}">
-                        Detalle del producto
-                        <i class="fa fa-search"></i>                            
-                    </a>
-                </div>
-            </div>
-            <div class="px-4 py-4">
-                <div class="d-flex  mb-1">
-                    <small class="text-muted" style="font-size: 12px;">{{$product->taxonomy->name}}</small>
-                </div>
-                <a class="h6 text-decoration-none text-truncate" href="{{route('product.detail', $product)}}">{{ Str::limit($product->name, 30, '...') }}</a>
-                <div class="d-flex mt-2">
-                    <h5>S/. {{$product->price}}</h5><h6 class="text-muted ml-2"><del>S/. {{$product->price*1.20}}</del></h6>
-                </div>  
-                <a class="btn btn-primary addcart w-100" href="javascript:void(0)" data-id="{{$product->id}}">
-                    <i class="fa fa-shopping-cart"></i>
-                    Agregar al carrito
-                </a>               
-            </div>
+@php
+    $products->withPath(route('ofertas'))->withQueryString();
+
+    $totalOffers = method_exists($products, 'total')
+        ? $products->total()
+        : null;
+@endphp
+
+<div class="cof-list" data-cof-list>
+
+    {{-- Encabezado de resultados --}}
+    <header class="cof-catalog-header">
+
+        <div>
+
+            <span class="cof-eyebrow">
+                <i class="fas fa-tags"></i>
+                Promociones
+            </span>
+
+            <h2>Productos en oferta</h2>
+
+            <p>Explora nuestras promociones disponibles.</p>
+
         </div>
-    </div>
-@endforeach  
-@if($products->count() == 0)
-    <div class="alert alert-primary" role="alert">
-        No existen productos en la sección de OFERTAS!
-    </div>
-@endif
-<div class="col-12">
-    {{ $products->links('vendor.pagination.bootstrap-5') }}
+
+        <div class="cof-results" aria-live="polite">
+
+            <i class="fas fa-th-large"></i>
+
+            <span>
+
+                @if($totalOffers !== null)
+
+                    <strong>{{ $totalOffers }}</strong>
+                    productos disponibles
+
+                @else
+
+                    <strong>{{ $products->count() }}</strong>
+                    productos en esta página
+
+                @endif
+
+            </span>
+
+        </div>
+
+    </header>
+
+    @if($products->count() > 0)
+
+        <div class="chp-grid cof-grid">
+
+            @foreach($products as $product)
+
+                @php
+                    $hasVariants =
+                        $product->colors->count() > 0 ||
+                        $product->sizes->count() > 0;
+
+                    $requiresDetail =
+                        $hasVariants || (int) $product->stock < 1;
+                @endphp
+
+                <div class="cof-product"
+                     @if($requiresDetail)
+                         data-cof-detail="{{ route('product.detail', $product) }}"
+                         data-cof-label="{{ (int) $product->stock > 0
+                             ? 'Elegir opciones'
+                             : 'Ver detalle' }}"
+                     @endif>
+
+                    <x-product-card :product="$product" />
+
+                </div>
+
+            @endforeach
+
+        </div>
+
+        {{-- Paginación Premium --}}
+        @if($products->hasPages())
+
+            <nav class="cof-pagination"
+                 aria-label="Páginas de ofertas">
+
+                @if($products->onFirstPage())
+
+                    <span class="cof-page is-disabled">
+                        <i class="fas fa-chevron-left"></i>
+                        <span>Anterior</span>
+                    </span>
+
+                @else
+
+                    <a class="cof-page"
+                       href="{{ $products->previousPageUrl() }}">
+
+                        <i class="fas fa-chevron-left"></i>
+                        <span>Anterior</span>
+
+                    </a>
+
+                @endif
+
+                @if(method_exists($products, 'lastPage'))
+
+                    @php
+                        $currentPage = $products->currentPage();
+                        $lastPage = $products->lastPage();
+
+                        $startPage = max(1, $currentPage - 2);
+                        $endPage = min($lastPage, $currentPage + 2);
+                    @endphp
+
+                    @if($startPage > 1)
+
+                        <a class="cof-page"
+                           href="{{ $products->url(1) }}">
+                            1
+                        </a>
+
+                        @if($startPage > 2)
+                            <span class="cof-pagination-dots">...</span>
+                        @endif
+
+                    @endif
+
+                    @for($page = $startPage; $page <= $endPage; $page++)
+
+                        @if($currentPage === $page)
+
+                            <span class="cof-page is-active"
+                                  aria-current="page">
+
+                                {{ $page }}
+
+                            </span>
+
+                        @else
+
+                            <a class="cof-page"
+                               href="{{ $products->url($page) }}">
+
+                                {{ $page }}
+
+                            </a>
+
+                        @endif
+
+                    @endfor
+
+                    @if($endPage < $lastPage)
+
+                        @if($endPage < $lastPage - 1)
+                            <span class="cof-pagination-dots">...</span>
+                        @endif
+
+                        <a class="cof-page"
+                           href="{{ $products->url($lastPage) }}">
+
+                            {{ $lastPage }}
+
+                        </a>
+
+                    @endif
+
+                @else
+
+                    <span class="cof-page is-active">
+                        {{ $products->currentPage() }}
+                    </span>
+
+                @endif
+
+                @if($products->hasMorePages())
+
+                    <a class="cof-page"
+                       href="{{ $products->nextPageUrl() }}">
+
+                        <span>Siguiente</span>
+
+                        <i class="fas fa-chevron-right"></i>
+
+                    </a>
+
+                @else
+
+                    <span class="cof-page is-disabled">
+
+                        <span>Siguiente</span>
+
+                        <i class="fas fa-chevron-right"></i>
+
+                    </span>
+
+                @endif
+
+            </nav>
+
+        @endif
+
+    @else
+
+        {{-- Estado sin ofertas --}}
+        <div class="cof-empty">
+
+            <div class="cof-empty-icon">
+
+                <i class="fas fa-tags"></i>
+
+            </div>
+
+            <h3>Próximamente nuevas ofertas</h3>
+
+            <p>
+                Por el momento no tenemos promociones disponibles.
+                Puedes explorar nuestro catálogo de productos.
+            </p>
+
+            <a href="{{ route('store') }}"
+               class="cof-empty-button">
+
+                Explorar productos
+
+                <i class="fas fa-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+    @endif
+
 </div>

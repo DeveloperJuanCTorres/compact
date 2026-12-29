@@ -1,0 +1,959 @@
+
+/* ==================================================
+   COMPACT SEGURIDAD - ABOUT PREMIUM V1
+================================================== */
+
+.compact-about {
+    --cab-dark: #0c1e2b;
+    --cab-dark-light: #152d3b;
+    --cab-orange: #f5820b;
+    --cab-orange-dark: #a95100;
+    --cab-text: #102331;
+    --cab-muted: #687780;
+    --cab-border: #e2e7ea;
+    --cab-light: #f3f5f6;
+
+    width: 100%;
+    color: var(--cab-text);
+    background: #fff;
+}
+
+.compact-about *,
+.compact-about *::before,
+.compact-about *::after {
+    box-sizing: border-box;
+}
+
+.cab-container {
+    width: 100%;
+    padding-left: 3.5%;
+    padding-right: 3.5%;
+    margin: 0 auto;
+}
+
+.compact-about a {
+    text-decoration: none;
+}
+
+.cab-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cab-orange-dark);
+}
+
+/* ==================================================
+   HERO CORPORATIVO
+================================================== */
+
+.cab-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--cab-dark);
+    color: #fff;
+}
+
+.cab-hero-background {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background:
+        linear-gradient(
+            90deg,
+            #0c1e2b 0%,
+            rgba(12, 30, 43, .97) 35%,
+            rgba(12, 30, 43, .65) 65%,
+            rgba(12, 30, 43, .25) 100%
+        ),
+        url('../img/about-compact.jpg');
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.cab-hero-inner {
+    position: relative;
+    padding-top: 28px;
+    padding-bottom: 75px;
+}
+
+.cab-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 65px;
+    font-size: 13px;
+    color: #b7c5ce;
+}
+
+.cab-breadcrumb a {
+    color: #d5e0e6;
+}
+
+.cab-breadcrumb a:hover {
+    color: var(--cab-orange);
+}
+
+.cab-breadcrumb > i {
+    font-size: 9px;
+    opacity: .6;
+}
+
+.cab-breadcrumb span {
+    color: var(--cab-orange);
+}
+
+.cab-hero-content {
+    max-width: 780px;
+}
+
+.cab-hero .cab-eyebrow {
+    color: #ff9b42;
+    margin-bottom: 22px;
+}
+
+.cab-hero h1 {
+    font-size: clamp(38px, 4.5vw, 72px);
+    line-height: 1.08;
+    font-weight: 800;
+    letter-spacing: -2px;
+    color: #fff;
+    margin: 0 0 25px;
+}
+
+.cab-hero h1 span {
+    display: block;
+    color: var(--cab-orange);
+}
+
+.cab-hero p {
+    max-width: 620px;
+    font-size: 17px;
+    line-height: 1.85;
+    color: #cfdae2;
+    margin-bottom: 32px;
+}
+
+.cab-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.cab-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    min-height: 50px;
+    padding: 14px 23px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: .25s ease;
+}
+
+.cab-btn-primary {
+    color: var(--cab-dark);
+    background: var(--cab-orange);
+}
+
+.cab-btn-primary:hover {
+    background: #ff9b35;
+    color: var(--cab-dark);
+}
+
+.cab-btn-outline {
+    color: #fff;
+    border-color: rgba(255, 255, 255, .35);
+    background: rgba(255, 255, 255, .04);
+}
+
+.cab-btn-outline:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, .12);
+    border-color: #fff;
+}
+
+/* ==================================================
+   QUIÉNES SOMOS
+================================================== */
+
+.cab-company {
+    padding: 95px 0;
+    background: #fff;
+    scroll-margin-top: 210px;
+}
+
+.cab-company-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    align-items: center;
+    gap: clamp(35px, 5vw, 90px);
+}
+
+.cab-company-visual {
+    position: relative;
+    min-width: 0;
+    padding: 0 20px 25px 0;
+}
+
+.cab-company-image {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--cab-light);
+    aspect-ratio: 5 / 4;
+}
+
+.cab-company-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cab-company-image::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 6px;
+    background: var(--cab-orange);
+}
+
+.cab-experience {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: var(--cab-dark);
+    color: #fff;
+    border-radius: 12px;
+    padding: 22px 28px;
+    box-shadow: 0 15px 35px rgba(12, 30, 43, .20);
+}
+
+.cab-experience-icon {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--cab-orange);
+    color: var(--cab-dark);
+    font-size: 28px;
+}
+
+.cab-experience strong {
+    display: block;
+    font-size: 36px;
+    line-height: 1.1;
+    font-weight: 800;
+    color: #fff;
+}
+
+.cab-experience span {
+    display: block;
+    margin-top: 5px;
+    font-size: 13px;
+    color: #c2d1db;
+}
+
+.cab-company-content {
+    min-width: 0;
+}
+
+.cab-company-content .cab-eyebrow {
+    margin-bottom: 18px;
+}
+
+.cab-company-content h2 {
+    font-size: clamp(30px, 3vw, 48px);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -1.4px;
+    color: var(--cab-text);
+    margin-bottom: 25px;
+}
+
+.cab-description {
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--cab-muted);
+    overflow-wrap: anywhere;
+}
+
+.cab-description p {
+    margin-bottom: 18px;
+}
+
+.cab-description strong {
+    color: var(--cab-text);
+}
+
+.cab-description img,
+.cab-card-description img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Contacto comercial */
+
+.cab-company-contact {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 30px;
+    padding: 22px 0;
+    border-top: 1px solid var(--cab-border);
+    border-bottom: 1px solid var(--cab-border);
+}
+
+.cab-phone-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    color: var(--cab-orange-dark);
+    background: #fff2e4;
+    font-size: 24px;
+}
+
+.cab-phone-info {
+    flex: 1;
+}
+
+.cab-phone-info span {
+    display: block;
+    font-size: 13px;
+    color: var(--cab-muted);
+    margin-bottom: 4px;
+}
+
+.cab-phone-info a {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--cab-text);
+}
+
+.cab-contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--cab-orange-dark);
+}
+
+.cab-contact-link:hover {
+    color: var(--cab-text);
+}
+
+/* ==================================================
+   MISIÓN, VISIÓN Y VALORES
+================================================== */
+
+.cab-identity {
+    padding: 85px 0 95px;
+    background: var(--cab-light);
+    border-top: 1px solid var(--cab-border);
+}
+
+.cab-section-header {
+    max-width: 760px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.cab-section-header .cab-eyebrow {
+    margin-bottom: 16px;
+}
+
+.cab-section-header h2 {
+    font-size: clamp(32px, 3vw, 48px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+    color: var(--cab-text);
+    margin-bottom: 16px;
+}
+
+.cab-section-header h2 span {
+    color: var(--cab-orange-dark);
+}
+
+.cab-section-header p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--cab-muted);
+}
+
+.cab-identity-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+.cab-identity-card {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    padding: clamp(24px, 2.8vw, 45px);
+    border: 1px solid var(--cab-border);
+    border-radius: 14px;
+    background: #fff;
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        border-color .25s ease;
+}
+
+.cab-identity-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--cab-orange);
+    box-shadow: 0 15px 40px rgba(12, 30, 43, .08);
+}
+
+.cab-card-number {
+    position: absolute;
+    top: 24px;
+    right: 28px;
+    color: #e8ecef;
+    font-size: 52px;
+    line-height: 1;
+    font-weight: 800;
+}
+
+.cab-card-icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 68px;
+    height: 68px;
+    border-radius: 14px;
+    background: #fff1e2;
+    color: var(--cab-orange-dark);
+    font-size: 28px;
+    margin-bottom: 28px;
+}
+
+.cab-card-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--cab-orange-dark);
+    margin-bottom: 10px;
+}
+
+.cab-identity-card h3 {
+    color: var(--cab-text);
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 16px;
+}
+
+.cab-card-line {
+    width: 38px;
+    height: 3px;
+    border-radius: 4px;
+    background: var(--cab-orange);
+    margin-bottom: 22px;
+}
+
+.cab-card-description {
+    color: var(--cab-muted);
+    font-size: 15px;
+    line-height: 1.85;
+    overflow-wrap: anywhere;
+}
+
+.cab-card-description p:last-child {
+    margin-bottom: 0;
+}
+
+.cab-card-description ul,
+.cab-card-description ol {
+    padding-left: 20px;
+    margin-bottom: 15px;
+}
+
+.cab-card-description li {
+    margin-bottom: 9px;
+}
+
+.cab-card-description li::marker {
+    color: var(--cab-orange-dark);
+}
+
+.cab-card-description strong {
+    color: var(--cab-text);
+}
+
+/* ==================================================
+   RESPONSIVE - TABLET
+================================================== */
+
+@media (max-width: 991px) {
+
+    .cab-container {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    .cab-hero-inner {
+        padding-bottom: 55px;
+    }
+
+    .cab-breadcrumb {
+        margin-bottom: 45px;
+    }
+
+    .cab-company {
+        padding: 60px 0;
+    }
+
+    .cab-company-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .cab-company-image {
+        aspect-ratio: 16 / 10;
+    }
+
+    .cab-identity {
+        padding: 60px 0;
+    }
+
+    .cab-identity-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .cab-identity-card:last-child {
+        grid-column: 1 / -1;
+    }
+
+}
+
+/* ==================================================
+   RESPONSIVE - CELULARES
+================================================== */
+
+@media (max-width: 575px) {
+
+    .cab-container {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .cab-hero-inner {
+        padding-top: 20px;
+        padding-bottom: 40px;
+    }
+
+    .cab-hero-background {
+        background-position: 65% center;
+    }
+
+    .cab-breadcrumb {
+        margin-bottom: 32px;
+    }
+
+    .cab-hero h1 {
+        font-size: 36px;
+        letter-spacing: -1.3px;
+    }
+
+    .cab-hero p {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .cab-eyebrow {
+        font-size: 10px;
+        letter-spacing: 1.4px;
+    }
+
+    .cab-hero-actions {
+        flex-direction: column;
+    }
+
+    .cab-btn {
+        width: 100%;
+        font-size: 13px;
+    }
+
+    .cab-company {
+        padding: 40px 0;
+    }
+
+    .cab-company-visual {
+        padding-right: 12px;
+        padding-bottom: 18px;
+    }
+
+    .cab-company-image {
+        aspect-ratio: 4 / 3;
+    }
+
+    .cab-experience {
+        padding: 15px 18px;
+        gap: 12px;
+    }
+
+    .cab-experience-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 22px;
+    }
+
+    .cab-experience strong {
+        font-size: 27px;
+    }
+
+    .cab-experience span {
+        font-size: 11px;
+    }
+
+    .cab-company-content h2 {
+        font-size: 29px;
+    }
+
+    .cab-description {
+        font-size: 14px;
+    }
+
+    .cab-phone-info a {
+        font-size: 19px;
+    }
+
+    .cab-contact-link {
+        width: 100%;
+        justify-content: center;
+        padding: 12px;
+        border: 1px solid var(--cab-border);
+        border-radius: 6px;
+    }
+
+    .cab-identity {
+        padding: 45px 0;
+    }
+
+    .cab-section-header {
+        margin-bottom: 28px;
+    }
+
+    .cab-section-header h2 {
+        font-size: 32px;
+    }
+
+    .cab-section-header p {
+        font-size: 14px;
+    }
+
+    .cab-identity-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .cab-identity-card {
+        padding: 25px;
+    }
+
+    .cab-identity-card:last-child {
+        grid-column: auto;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .compact-about *,
+    .compact-about *::before,
+    .compact-about *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+
+
+/* ==========================================
+   ABOUT PREMIUM V2 - HERO
+========================================== */
+
+.cab-hero-background {
+    background:
+        linear-gradient(
+            90deg,
+            #0c1e2b 0%,
+            rgba(12, 30, 43, .98) 22%,
+            rgba(12, 30, 43, .85) 38%,
+            rgba(12, 30, 43, .35) 65%,
+            rgba(12, 30, 43, .08) 100%
+        ),
+        url('../img/about-compact.jpg');
+
+    background-size: cover;
+    background-position: center 20%;
+    background-repeat: no-repeat;
+}
+
+.cab-hero-inner {
+    padding-top: 25px;
+    padding-bottom: 65px;
+}
+
+.cab-breadcrumb {
+    margin-bottom: 45px;
+}
+
+.cab-hero h1 {
+    font-size: clamp(38px, 4.2vw, 68px);
+    letter-spacing: -1.8px;
+}
+
+.cab-hero p {
+    max-width: 650px;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.cab-btn-primary {
+    box-shadow: 0 8px 25px rgba(245, 130, 11, .18);
+}
+
+
+
+/* ==========================================
+   ABOUT PREMIUM V2 - EMPRESA
+========================================== */
+
+.cab-company {
+    padding: 75px 0;
+}
+
+.cab-company-grid {
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    gap: clamp(30px, 5vw, 85px);
+}
+
+.cab-company-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 5 / 4;
+    padding: clamp(25px, 4vw, 65px);
+
+    background: radial-gradient(
+        ellipse at center,
+        #ffffff 0%,
+        #f0f3f5 75%,
+        #e9eef1 100%
+    );
+
+    border: 1px solid #e2e7ea;
+    border-radius: 18px;
+}
+
+.cab-company-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.cab-company-image::after {
+    height: 4px;
+}
+
+.cab-company-content h2 {
+    font-size: clamp(30px, 3vw, 48px);
+    margin-bottom: 22px;
+}
+
+.cab-company-content h2::after {
+    content: '';
+    display: block;
+    width: 55px;
+    height: 4px;
+    margin-top: 22px;
+    border-radius: 4px;
+    background: var(--cab-orange);
+}
+
+.cab-description {
+    color: #53636e;
+    line-height: 1.9;
+}
+
+.cab-experience {
+    border: 1px solid rgba(255, 255, 255, .1);
+    box-shadow: 0 12px 35px rgba(12, 30, 43, .2);
+}
+
+.cab-company-contact {
+    padding: 20px;
+    border: 1px solid var(--cab-border);
+    border-radius: 12px;
+    background: #f7f9fa;
+}
+
+
+/* ==========================================
+   ABOUT PREMIUM V2 - IDENTIDAD
+========================================== */
+
+.cab-identity {
+    padding: 75px 0 85px;
+    background: #f2f4f6;
+}
+
+.cab-identity-card {
+    border: 1px solid #e2e7ea;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(12, 30, 43, .04);
+}
+
+.cab-identity-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--cab-orange);
+}
+
+.cab-card-icon {
+    background: var(--cab-dark);
+    color: var(--cab-orange);
+    width: 65px;
+    height: 65px;
+    box-shadow: 0 6px 15px rgba(12, 30, 43, .12);
+}
+
+.cab-card-number {
+    font-size: 65px;
+    color: #e6ebef;
+}
+
+.cab-card-label {
+    font-size: 11px;
+    letter-spacing: 1.4px;
+}
+
+.cab-card-description {
+    color: #53636e;
+    font-size: 15px;
+    line-height: 1.85;
+}
+
+.cab-identity-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(12, 30, 43, .10);
+}
+
+
+/* ==========================================
+   ABOUT PREMIUM V2 - RESPONSIVE
+========================================== */
+
+@media (max-width: 991px) {
+
+    .cab-company-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .cab-company,
+    .cab-identity {
+        padding: 55px 0;
+    }
+
+    .cab-company-image {
+        aspect-ratio: 16 / 10;
+    }
+
+    .cab-hero-background {
+        background-position: 65% top;
+    }
+
+}
+
+@media (max-width: 575px) {
+
+    .cab-hero-background {
+        background:
+            linear-gradient(
+                90deg,
+                rgba(12, 30, 43, .95),
+                rgba(12, 30, 43, .72)
+            ),
+            url('../img/about-compact.jpg');
+
+        background-size: cover;
+        background-position: 65% top;
+    }
+
+    .cab-hero-inner {
+        padding-bottom: 40px;
+    }
+
+    .cab-breadcrumb {
+        margin-bottom: 30px;
+    }
+
+    .cab-hero h1 {
+        font-size: 36px;
+    }
+
+    .cab-hero p {
+        font-size: 14px;
+    }
+
+    .cab-company,
+    .cab-identity {
+        padding: 40px 0;
+    }
+
+    .cab-company-image {
+        aspect-ratio: 4 / 3;
+        padding: 30px;
+    }
+
+    .cab-company-contact {
+        padding: 15px;
+    }
+
+    .cab-card-number {
+        font-size: 48px;
+    }
+
+    .cab-card-icon {
+        width: 55px;
+        height: 55px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cab-identity-card:hover {
+        transform: none;
+    }
+}

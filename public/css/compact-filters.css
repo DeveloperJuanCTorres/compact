@@ -1,0 +1,486 @@
+/* ==========================================
+   COMPACT SMART FILTERS
+========================================== */
+
+.cs-filter-wrapper {
+    --cs-dark: #0d1f2b;
+    --cs-orange: #ef8000;
+    --cs-muted: #71808a;
+    --cs-border: #e7ebef;
+    width: 100%;
+    min-width: 0;
+}
+
+.cs-filter-panel {
+    background: #fff;
+    border: 1px solid var(--cs-border);
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 4px 18px rgba(13, 31, 43, .035);
+}
+
+/* Encabezado */
+
+.cs-filter-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--cs-border);
+}
+
+.cs-filter-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: #fff1e3;
+    color: #d97500;
+    border-radius: 10px;
+    font-size: 18px;
+}
+
+.cs-filter-header h3 {
+    color: var(--cs-dark);
+    font-size: 20px;
+    font-weight: 800;
+    margin: 0 0 4px;
+}
+
+.cs-filter-header p {
+    color: var(--cs-muted);
+    font-size: 11px;
+    margin: 0;
+}
+
+/* Buscador */
+
+.cs-filter-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--cs-border);
+    background: #f7f8fa;
+    border-radius: 8px;
+    padding: 0 12px;
+    height: 44px;
+    transition: .2s ease;
+}
+
+.cs-filter-search:focus-within {
+    border-color: var(--cs-orange);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(239, 128, 0, .08);
+}
+
+.cs-filter-search > i {
+    color: #8a959e;
+    font-size: 13px;
+}
+
+.cs-filter-search input {
+    border: 0;
+    outline: none;
+    box-shadow: none;
+    background: transparent;
+    width: 100%;
+    min-width: 0;
+    color: var(--cs-dark);
+    font-size: 13px;
+}
+
+.cs-filter-search button {
+    border: 0;
+    background: transparent;
+    color: #8a959e;
+    padding: 4px;
+    cursor: pointer;
+}
+
+.cs-filter-search button:hover {
+    color: var(--cs-orange);
+}
+
+/* Barra de herramientas */
+
+.cs-filter-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 24px;
+    padding-bottom: 14px;
+}
+
+.cs-filter-toolbar > span {
+    font-size: 10px;
+    letter-spacing: 1px;
+    font-weight: 800;
+    color: var(--cs-muted);
+}
+
+.cs-filter-toolbar button {
+    background: transparent;
+    border: 0;
+    color: #b65e00;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0;
+}
+
+/* Acordeones */
+
+.cs-filter-group {
+    border-top: 1px solid var(--cs-border);
+}
+
+.cs-filter-group summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 18px 0;
+    cursor: pointer;
+    list-style: none;
+    color: var(--cs-dark);
+    font-size: 14px;
+    font-weight: 700;
+    user-select: none;
+}
+
+.cs-filter-group summary::-webkit-details-marker {
+    display: none;
+}
+
+.cs-filter-group summary > i:first-child {
+    color: #d97500;
+    width: 17px;
+    text-align: center;
+}
+
+.cs-filter-group summary > span {
+    flex: 1;
+}
+
+.cs-chevron {
+    font-size: 10px;
+    color: #84919a;
+    transition: transform .25s ease;
+}
+
+.cs-filter-group[open] .cs-chevron {
+    transform: rotate(180deg);
+}
+
+/* Opciones */
+
+.cs-filter-options {
+    max-height: 240px;
+    overflow-y: auto;
+    padding: 0 3px 14px 0;
+    scrollbar-width: thin;
+    scrollbar-color: #d4dbe0 transparent;
+}
+
+.cs-filter-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 39px;
+    padding: 8px;
+    margin: 2px 0;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+.cs-filter-option:hover {
+    background: #f6f8fa;
+}
+
+.cs-filter-option:has(input:checked) {
+    background: #fff3e6;
+}
+
+.cs-filter-option input {
+    accent-color: var(--cs-orange);
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    margin: 0;
+    cursor: pointer;
+}
+
+.cs-option-name {
+    flex: 1;
+    min-width: 0;
+    font-size: 13px;
+    color: #465761;
+    overflow-wrap: anywhere;
+}
+
+.cs-filter-option:has(input:checked) .cs-option-name {
+    color: var(--cs-dark);
+    font-weight: 700;
+}
+
+.cs-option-count {
+    font-size: 10px;
+    font-weight: 700;
+    background: #edf1f4;
+    color: #657681;
+    min-width: 25px;
+    padding: 4px 6px;
+    text-align: center;
+    border-radius: 5px;
+}
+
+.cs-filter-option:has(input:checked) .cs-option-count {
+    background: #ffe2c2;
+    color: #a65300;
+}
+
+/* Asesoría comercial */
+
+.cs-filter-help {
+    margin-top: 20px;
+    background: #f4f7f9;
+    border: 1px solid #edf0f3;
+    padding: 18px;
+    border-radius: 10px;
+}
+
+.cs-help-icon {
+    color: #d97500;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.cs-filter-help h4 {
+    color: var(--cs-dark);
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.cs-filter-help p {
+    color: var(--cs-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.cs-filter-help a {
+    color: #b65e00;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.cs-filter-help a i {
+    margin-left: 5px;
+}
+
+/* Controles móviles */
+
+.cs-filter-toggle,
+.cs-filter-close,
+.cs-filter-apply,
+.cs-filter-overlay {
+    display: none;
+}
+
+/* ==========================================
+   DISTRIBUCIÓN DEL CATÁLOGO
+========================================== */
+
+.compact-store-layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    align-items: start;
+    gap: 28px;
+    width: 100%;
+    max-width: 1920px;
+    margin: 0 auto;
+    padding: 24px 3.5% 60px;
+}
+
+.compact-store-main {
+    min-width: 0;
+    position: relative;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 1199px) {
+
+    .compact-store-layout {
+        grid-template-columns: 245px minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .cs-filter-panel {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 991px) {
+
+    .compact-store-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+        padding: 18px 20px 40px;
+    }
+
+    .cs-filter-toggle {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        background: #fff;
+        border: 1px solid var(--cs-border);
+        border-radius: 9px;
+        padding: 14px 18px;
+        color: var(--cs-dark);
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .cs-filter-toggle i:first-child {
+        color: var(--cs-orange);
+    }
+
+    .cs-filter-toggle i:last-child {
+        margin-left: auto;
+    }
+
+    .cs-filter-panel {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(360px, 92vw);
+        height: 100%;
+        height: 100dvh;
+        z-index: 10002;
+        border-radius: 16px 0 0 16px;
+        padding: 22px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        transform: translateX(105%);
+        visibility: hidden;
+        transition: transform .3s ease,
+                    visibility .3s ease;
+    }
+
+    .cs-filter-panel.is-open {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    .cs-filter-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(7, 19, 29, .65);
+        backdrop-filter: blur(3px);
+        z-index: 10001;
+        opacity: 0;
+        visibility: hidden;
+        transition: .3s ease;
+    }
+
+    .cs-filter-overlay.is-open {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .cs-filter-close {
+        display: grid;
+        place-items: center;
+        margin-left: auto;
+        background: #f0f3f5;
+        border: 0;
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        color: var(--cs-dark);
+        cursor: pointer;
+    }
+
+    .cs-filter-apply {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        background: var(--cs-orange);
+        color: var(--cs-dark);
+        border: 0;
+        border-radius: 8px;
+        padding: 15px;
+        font-size: 14px;
+        font-weight: 800;
+        margin-top: 20px;
+        cursor: pointer;
+    }
+
+    body.cs-filters-open {
+        overflow: hidden;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cs-filter-panel,
+    .cs-filter-overlay,
+    .cs-chevron {
+        transition: none;
+    }
+}
+
+
+/* Indicador de carga AJAX */
+
+.cs-store-loading {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    background: rgba(255, 255, 255, .85);
+    backdrop-filter: blur(2px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 100px;
+    gap: 15px;
+    border-radius: 12px;
+}
+
+.cs-store-loading[hidden] {
+    display: none !important;
+}
+
+.cs-store-loading span {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0d1f2b;
+}
+
+.cs-loading-circle {
+    width: 36px;
+    height: 36px;
+    border: 3px solid #e7ebef;
+    border-top-color: #ef8000;
+    border-radius: 50%;
+    animation: cs-loading .7s linear infinite;
+}
+
+@keyframes cs-loading {
+    to {
+        transform: rotate(360deg);
+    }
+}

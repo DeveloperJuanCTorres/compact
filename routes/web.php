@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Exports\ProductsExport;
 use App\Http\Controllers\CatalogoController;
+use App\Http\Controllers\CulqiController;
 use App\Http\Controllers\IzipayController;
 use App\Http\Controllers\ProductImportController;
 use Maatwebsite\Excel\Facades\Excel;
@@ -31,20 +32,35 @@ Route::get('/about', [App\Http\Controllers\HomeController::class, 'about'])->nam
 Route::get('/contact', [App\Http\Controllers\HomeController::class, 'contact'])->name('contact');
 Route::get('/libro-reclamaciones', [App\Http\Controllers\HomeController::class, 'reclamaciones'])->name('libro-reclamaciones');
 
+Route::get('/terminos-y-condiciones', [App\Http\Controllers\HomeController::class, 'terminos'])
+    ->name('terminos');
+Route::get('/politicas-de-cambio-y-devoluciones', [App\Http\Controllers\HomeController::class, 'politicas'])
+    ->name('politicas');
+
 Route::post('add', [App\Http\Controllers\CartController::class, 'add'])->name('add');
 Route::get('cart', [App\Http\Controllers\CartController::class, 'cart'])->name('cart');
 Route::post('/cart/update', [App\Http\Controllers\CartController::class, 'update'])->name('cart.update');
-Route::get('cart/clear', [App\Http\Controllers\CartController::class, 'clear'])->name('clear');
+Route::post('cart/clear', [
+    App\Http\Controllers\CartController::class,
+    'clear'
+])->name('clear');
 Route::post('cart/removeitem', [App\Http\Controllers\CartController::class, 'removeItem'])->name('removeitem');
 Route::get('/checkout', [App\Http\Controllers\HomeController::class, 'checkout'])->name('checkout');
+
+Route::get('/cart/offcanvas', [
+    App\Http\Controllers\CartController::class,
+    'offcanvas'
+])->name('cart.offcanvas');
 
 Route::post('/izipay', [IzipayController::class, 'izipay'])->name('izipay');
 Route::post("result", [IzipayController::class, 'result'])->name("result");
 Route::post('/ipn/izipay', [IzipayController::class, 'ipn'])->name('ipn.izipay');
 
-Route::get('/export/products', function () {
-        return Excel::download(new ProductsExport, 'products.xlsx');
-    });
+Route::post('/culqi/pagar', [CulqiController::class, 'pagar'])->name('culqi.pagar');
+
+// Route::get('/export/products', function () {
+//         return Excel::download(new ProductsExport, 'products.xlsx');
+//     });
 
 Route::get('/get-subcategories/{categoryId}', [App\Http\Controllers\HomeController::class, 'getSubcategories'])->name('subcategories.byCategory');
 
@@ -66,7 +82,28 @@ Route::get('/catalogo', [CatalogoController::class, 'index'])->name('catalogo.in
 
 
 Route::group(['prefix' => 'admin'], function () {
+
+    Route::get('/export/products', function () {
+
+        $user = auth()->user();
+
+        abort_unless(
+            $user && $user->hasPermission('browse_products'),
+            403
+        );
+
+        $filename = 'Compact_Productos_' .
+            now('America/Lima')->format('Y-m-d_His') .
+            '.xlsx';
+
+        return Excel::download(
+            new ProductsExport,
+            $filename
+        );
+
+    })->middleware('admin.user')
+      ->name('admin.products.export');
+
     Voyager::routes();
 
-    
 });

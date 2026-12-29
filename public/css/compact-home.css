@@ -1,0 +1,350 @@
+.compact-hero,
+.compact-benefits {
+    font-family: Inter, Roboto, Arial, sans-serif;
+    --ch-navy: #081e2c;
+    --ch-orange: #f47920;
+    --ch-width: 1360px
+}
+
+.compact-hero {
+    background: var(--ch-navy);
+    color: #fff;
+    position: relative;
+    overflow: hidden
+}
+
+.compact-hero-slide {
+    position: relative;
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    isolation: isolate;
+    background: #081e2c
+}
+
+.compact-hero-photo {
+    position: absolute;
+    inset: 0 0 0 38%;
+    z-index: -1;
+    overflow: hidden
+}
+
+.compact-hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block
+}
+
+.compact-hero-photo:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #081e2c 0%, rgba(8, 30, 44, .78) 17%, rgba(8, 30, 44, .12) 65%, rgba(8, 30, 44, .04) 100%)
+}
+
+.compact-hero-shell {
+    width: 100%;
+    max-width: var(--ch-width);
+    margin: auto;
+    padding: 64px 24px 94px
+}
+
+.compact-hero-copy {
+    max-width: 620px;
+    width: 54%;
+    position: relative
+}
+
+.compact-hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #ff9b53;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 20px
+}
+
+.compact-hero-copy h1,
+.compact-hero-copy h2 {
+    font-family: inherit;
+    color: #fff;
+    font-size: clamp(34px, 4vw, 62px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -1.8px;
+    margin: 0 0 20px;
+    overflow-wrap: anywhere
+}
+
+.compact-hero-copy p {
+    color: #d2dce4;
+    font-size: 17px;
+    line-height: 1.7;
+    max-width: 510px;
+    margin: 0 0 30px;
+    overflow-wrap: anywhere
+}
+
+.compact-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px
+}
+
+.compact-hero-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 15px 21px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background .2s, color .2s;
+    border: 1px solid transparent
+}
+
+.compact-hero-actions .compact-hero-primary {
+    background: #f47920;
+    color: #081e2c
+}
+
+.compact-hero-actions .compact-hero-primary:hover {
+    background: #ff9b53;
+    color: #081e2c
+}
+
+.compact-hero-actions .compact-hero-secondary {
+    border-color: #8b9aa4;
+    color: #fff;
+    background: rgba(8, 30, 44, .35)
+}
+
+.compact-hero-actions .compact-hero-secondary:hover {
+    background: #fff;
+    color: #081e2c
+}
+
+.compact-hero-controls {
+    position: absolute;
+    bottom: 24px;
+    left: max(24px, calc((100% - 1360px)/2 + 24px));
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 3
+}
+
+.compact-hero-controls button {
+    border: 1px solid #81919b;
+    background: #102c3c;
+    color: #fff;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    font-size: 12px
+}
+
+.compact-hero-controls button:hover {
+    background: #f47920;
+    color: #081e2c;
+    border-color: #f47920
+}
+
+.compact-hero-controls .carousel-indicators {
+    position: static;
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    gap: 6px;
+    list-style: none
+}
+
+.compact-hero-controls .carousel-indicators li {
+    width: 8px;
+    height: 8px;
+    flex: none;
+    border: 0;
+    border-radius: 8px;
+    background: #a0adb5;
+    opacity: 1;
+    margin: 0;
+    cursor: pointer;
+    transition: width .2s
+}
+
+.compact-hero-controls .carousel-indicators li.active {
+    width: 26px;
+    background: #f47920
+}
+
+.compact-hero a:focus-visible,
+.compact-hero button:focus-visible,
+.compact-hero li:focus-visible {
+    outline: 3px solid #ffb87e;
+    outline-offset: 4px
+}
+
+.compact-benefits {
+    background: #fff;
+    border-bottom: 1px solid #e5e9ed;
+    color: #142f40
+}
+
+.compact-benefits-shell {
+    max-width: var(--ch-width);
+    margin: auto;
+    padding: 25px 24px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px
+}
+
+.compact-benefit {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 5px 12px;
+    border-right: 1px solid #e5e9ed
+}
+
+.compact-benefit:last-child {
+    border: 0
+}
+
+.compact-benefit-icon {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #fff1e6;
+    color: #b95008;
+    display: grid;
+    place-items: center;
+    font-size: 21px
+}
+
+.compact-benefit strong,
+.compact-benefit small {
+    display: block
+}
+
+.compact-benefit strong {
+    font-size: 14px;
+    font-weight: 700
+}
+
+.compact-benefit small {
+    font-size: 12px;
+    color: #657482;
+    margin-top: 4px
+}
+
+@media(max-width:991px) {
+    .compact-hero-copy {
+        width: 65%
+    }
+
+    .compact-benefits-shell {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+
+    .compact-benefit:nth-child(2) {
+        border: 0
+    }
+}
+
+@media(max-width:575px) {
+    .compact-hero-slide {
+        display: flex;
+        flex-direction: column;
+        min-height: 0
+    }
+
+    .compact-hero-photo {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        height: 210px;
+        order: 0
+    }
+
+    .compact-hero-photo:after {
+        background: linear-gradient(0deg, #081e2c, transparent 45%)
+    }
+
+    .compact-hero-shell {
+        padding: 12px 20px 80px;
+        order: 1
+    }
+
+    .compact-hero-copy {
+        width: 100%;
+        max-width: none
+    }
+
+    .compact-hero-copy h1,
+    .compact-hero-copy h2 {
+        font-size: 34px;
+        letter-spacing: -.8px
+    }
+
+    .compact-hero-copy p {
+        font-size: 15px;
+        margin-bottom: 22px
+    }
+
+    .compact-hero-kicker {
+        font-size: 10px;
+        letter-spacing: 1px;
+        margin-bottom: 12px
+    }
+
+    .compact-hero-actions a {
+        padding: 12px 14px;
+        font-size: 12px
+    }
+
+    .compact-hero-controls {
+        left: 20px;
+        bottom: 20px
+    }
+
+    .compact-benefits-shell {
+        padding: 18px 12px;
+        gap: 16px 8px
+    }
+
+    .compact-benefit {
+        padding: 0;
+        border: 0;
+        gap: 8px
+    }
+
+    .compact-benefit-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 16px
+    }
+
+    .compact-benefit strong {
+        font-size: 12px
+    }
+
+    .compact-benefit small {
+        font-size: 11px
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .compact-hero * {
+        transition: none !important
+    }
+}

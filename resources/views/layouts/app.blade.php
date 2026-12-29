@@ -42,7 +42,7 @@
 
     <!-- Libraries Stylesheet -->
      <?php
-        $version = '1993.4.7';
+        $version = '1993.4.9';
     ?>
 
     <link href="{{asset('css/wpp.css')}}?v=<?php echo $version ?>" rel="stylesheet">
@@ -51,6 +51,11 @@
     <link href="{{asset('lib/animate/animate.min.css')}}?v=<?php echo $version ?>" rel="stylesheet">
     <link href="{{asset('lib/owlcarousel/assets/owl.carousel.min.css')}}?v=<?php echo $version ?>" rel="stylesheet">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <!-- Customized Bootstrap Stylesheet -->
      
     <link href="{{asset('css/style.css')}}?v=<?php echo $version ?>" rel="stylesheet">
@@ -58,7 +63,7 @@
     <link href="{{asset('css/redes.css')}}?v=<?php echo $version ?>" rel="stylesheet">
 
     
-    
+    @stack('styles')
 
     <!-- Scripts -->
     <!-- vite(['resources/sass/app.scss', 'resources/js/app.js']) -->  

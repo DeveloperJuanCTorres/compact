@@ -1,0 +1,458 @@
+/* =====================================================
+   COMPACT | CORPORATE PREMIUM V1
+   Sección de ventas corporativas B2B
+   ===================================================== */
+
+.compact-home-corporate {
+    --chc-dark: #081e2c;
+    --chc-orange: #f47920;
+    --chc-orange-hover: #ff913f;
+    --chc-white: #ffffff;
+    --chc-muted: #b6c6d1;
+
+    padding: 64px 24px;
+    background: #f4f6f8;
+}
+
+.compact-home-corporate *,
+.compact-home-corporate *::before,
+.compact-home-corporate *::after {
+    box-sizing: border-box;
+}
+
+/* Contenedor */
+
+.compact-home-corporate .chc-container {
+    width: 100%;
+    max-width: 1360px;
+    margin: 0 auto;
+}
+
+/* Panel principal */
+
+.compact-home-corporate .chc-panel {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.08fr 1fr;
+    min-height: 440px;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 16px;
+    background: var(--chc-dark);
+    box-shadow: 0 18px 45px rgba(8, 30, 44, .10);
+}
+
+/* Contenido */
+
+.compact-home-corporate .chc-content {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 52px 48px;
+}
+
+/* Etiqueta superior */
+
+.compact-home-corporate .chc-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 20px;
+    color: var(--chc-orange-hover);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    line-height: 1.5;
+}
+
+.compact-home-corporate .chc-eyebrow i {
+    font-size: 14px;
+}
+
+/* Título */
+
+.compact-home-corporate .chc-title {
+    margin: 0 0 20px;
+    color: var(--chc-white);
+    font-size: clamp(30px, 3.1vw, 48px);
+    font-weight: 800;
+    letter-spacing: -1.8px;
+    line-height: 1.12;
+}
+
+.compact-home-corporate .chc-title span {
+    display: block;
+    color: var(--chc-orange);
+}
+
+/* Descripción */
+
+.compact-home-corporate .chc-description {
+    max-width: 540px;
+    margin: 0 0 28px;
+    color: var(--chc-muted);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.8;
+}
+
+/* Beneficios corporativos */
+
+.compact-home-corporate .chc-features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 24px;
+    width: 100%;
+    margin-bottom: 32px;
+}
+
+.compact-home-corporate .chc-feature {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #e6edf2;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.compact-home-corporate .chc-feature i {
+    flex-shrink: 0;
+    color: var(--chc-orange);
+    font-size: 16px;
+}
+
+/* Botones */
+
+.compact-home-corporate .chc-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.compact-home-corporate .chc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 13px 20px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+    text-decoration: none !important;
+    transition:
+        background .25s ease,
+        border-color .25s ease,
+        color .25s ease,
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+.compact-home-corporate .chc-btn-primary {
+    background: var(--chc-orange);
+    border-color: var(--chc-orange);
+    color: var(--chc-dark);
+}
+
+.compact-home-corporate .chc-btn-primary:hover {
+    transform: translateY(-2px);
+    background: var(--chc-orange-hover);
+    border-color: var(--chc-orange-hover);
+    color: var(--chc-dark);
+    box-shadow: 0 8px 24px rgba(244, 121, 32, .25);
+}
+
+.compact-home-corporate .chc-btn-primary .fa-whatsapp {
+    font-size: 19px;
+}
+
+.compact-home-corporate .chc-btn-primary .fa-arrow-right {
+    margin-left: 4px;
+    font-size: 12px;
+}
+
+.compact-home-corporate .chc-btn-outline {
+    background: transparent;
+    border-color: rgba(255, 255, 255, .25);
+    color: var(--chc-white);
+}
+
+.compact-home-corporate .chc-btn-outline:hover {
+    background: rgba(255, 255, 255, .08);
+    border-color: var(--chc-orange);
+    color: var(--chc-orange);
+}
+
+.compact-home-corporate .chc-btn:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 4px;
+}
+
+/* Nota de contacto */
+
+.compact-home-corporate .chc-contact-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    color: #91a7b6;
+    font-size: 12px;
+}
+
+.compact-home-corporate .chc-contact-note i {
+    color: var(--chc-orange);
+}
+
+/* Imagen corporativa */
+
+.compact-home-corporate .chc-visual {
+    position: relative;
+    min-height: 100%;
+    overflow: hidden;
+    background: #142f40;
+}
+
+.compact-home-corporate .chc-visual > img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform .8s ease;
+}
+
+.compact-home-corporate .chc-panel:hover .chc-visual > img {
+    transform: scale(1.035);
+}
+
+/* Degradado sobre fotografía */
+
+.compact-home-corporate .chc-image-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        linear-gradient(
+            90deg,
+            #081e2c 0%,
+            rgba(8, 30, 44, .55) 18%,
+            transparent 65%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(8, 30, 44, .65) 0%,
+            transparent 45%
+        );
+}
+
+/* Tarjeta flotante */
+
+.compact-home-corporate .chc-visual-card {
+    position: absolute;
+    z-index: 2;
+    right: 26px;
+    bottom: 26px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: calc(100% - 52px);
+    padding: 16px 20px;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 12px;
+    background: rgba(8, 30, 44, .88);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .18);
+}
+
+.compact-home-corporate .chc-visual-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--chc-orange);
+    color: var(--chc-dark);
+    font-size: 21px;
+}
+
+.compact-home-corporate .chc-visual-card strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--chc-white);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.compact-home-corporate .chc-visual-card span {
+    display: block;
+    color: var(--chc-muted);
+    font-size: 11px;
+}
+
+/* Etiqueta B2B */
+
+.compact-home-corporate .chc-visual-label {
+    position: absolute;
+    z-index: 2;
+    top: 24px;
+    right: 26px;
+    padding: 9px 14px;
+    border-radius: 5px;
+    background: var(--chc-orange);
+    color: var(--chc-dark);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media (max-width: 1199px) {
+
+    .compact-home-corporate .chc-content {
+        padding: 40px 32px;
+    }
+
+    .compact-home-corporate .chc-features {
+        gap: 14px;
+    }
+
+    .compact-home-corporate .chc-feature {
+        font-size: 12px;
+    }
+
+}
+
+@media (max-width: 991px) {
+
+    .compact-home-corporate {
+        padding: 48px 24px;
+    }
+
+    .compact-home-corporate .chc-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .compact-home-corporate .chc-content {
+        padding: 40px;
+    }
+
+    .compact-home-corporate .chc-title {
+        max-width: 650px;
+        font-size: 42px;
+    }
+
+    .compact-home-corporate .chc-visual {
+        min-height: 320px;
+    }
+
+    .compact-home-corporate .chc-image-overlay {
+        background:
+            linear-gradient(
+                180deg,
+                #081e2c 0%,
+                transparent 35%
+            ),
+            linear-gradient(
+                0deg,
+                rgba(8, 30, 44, .55) 0%,
+                transparent 45%
+            );
+    }
+
+}
+
+@media (max-width: 575px) {
+
+    .compact-home-corporate {
+        padding: 32px 15px;
+    }
+
+    .compact-home-corporate .chc-panel {
+        border-radius: 12px;
+    }
+
+    .compact-home-corporate .chc-content {
+        padding: 30px 22px;
+    }
+
+    .compact-home-corporate .chc-eyebrow {
+        margin-bottom: 16px;
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .compact-home-corporate .chc-title {
+        font-size: 32px;
+        letter-spacing: -1px;
+    }
+
+    .compact-home-corporate .chc-description {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .compact-home-corporate .chc-features {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        margin-bottom: 26px;
+    }
+
+    .compact-home-corporate .chc-feature {
+        font-size: 13px;
+    }
+
+    .compact-home-corporate .chc-actions {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+    }
+
+    .compact-home-corporate .chc-btn {
+        width: 100%;
+    }
+
+    .compact-home-corporate .chc-visual {
+        min-height: 260px;
+    }
+
+    .compact-home-corporate .chc-visual-card {
+        right: 14px;
+        bottom: 14px;
+        left: 14px;
+        max-width: none;
+        padding: 12px;
+    }
+
+    .compact-home-corporate .chc-visual-label {
+        top: 14px;
+        right: 14px;
+        font-size: 9px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .compact-home-corporate *,
+    .compact-home-corporate *::before,
+    .compact-home-corporate *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+}

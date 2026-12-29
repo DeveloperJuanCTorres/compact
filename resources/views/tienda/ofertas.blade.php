@@ -1,188 +1,139 @@
-
 @extends('layouts.app')
+
+@push('styles')
+
+    <link rel="stylesheet"
+          href="{{ asset('css/compact-navbar.css') }}?v=1.0.0">
+
+    <link rel="stylesheet"
+          href="{{ asset('css/compact-products.css') }}?v=1.0.1">
+
+    <link rel="stylesheet"
+          href="{{ asset('css/compact-footer.css') }}?v=2.0">
+
+    <link rel="stylesheet"
+          href="{{ asset('css/compact-layout.css') }}?v=1.0.0">
+
+    <link rel="stylesheet"
+          href="{{ asset('css/compact-offers.css') }}?v=1.0.0">
+
+@endpush
 
 @section('content')
 
-@include('general.topbar')
+    @include('general.navbar-premium')
 
-<!-- Navbar Start -->
-    <div class="container-fluid bg-mobil">
-        <div class="row px-xl-5">
-            <div class="col-lg-3 d-none d-lg-block">
-                <a class="btn d-flex align-items-center justify-content-between bg-naranja w-100" data-toggle="collapse" href="#navbar-vertical" style="height: 50px; padding: 0 30px;">
-                    <h6 class="text-white m-0">Categorías</h6>
-                    <i class="fa fa-angle-down text-white"></i>
-                </a>
-                <nav class="collapse position-absolute navbar navbar-vertical navbar-light align-items-start p-0 bg-light" id="navbar-vertical" style="width: calc(100% - 30px); z-index: 999;">
-                    <div class="navbar-nav w-100">          
-                        @foreach($categories as $category)          
-                        <a href="{{ route('store', ['categories' => $category->id]) }}" class="nav-item nav-link">{{$category->name}}</a>
-                        @endforeach
-                        <a href="/store" class="btn btn-primary py-2 px-4 m-2" style="border-radius: 10px;">Más categorías</a>
-                    </div>
+    <main class="compact-offers-page"
+          id="compactOffers"
+          data-offers-url="{{ route('ofertas') }}">
+
+        {{-- Cabecera Premium --}}
+        <section class="cof-hero">
+
+            <div class="cof-container">
+
+                <nav class="cof-breadcrumb"
+                     aria-label="Ruta de navegación">
+
+                    <a href="{{ url('/') }}">Inicio</a>
+
+                    <i class="fas fa-chevron-right"></i>
+
+                    <span>Ofertas</span>
+
                 </nav>
-            </div>
-            <div class="col-lg-6">
-                <nav class="navbar navbar-expand-lg bg-mobil navbar-dark py-3 py-lg-0 px-0">
-                    <a href="/" class="text-decoration-none d-block d-lg-none">
-                        <img height="50" src="{{asset("storage/$business->image")}}" alt="">
-                    </a>
-                    <div class="row">
-                        <!-- Lado derecho: Carrito -->
-                        <a href="/cart" class="btn px-2 d-flex align-items-center sesion-destock">
-                            <i class="fas fa-shopping-cart text-white"></i>
-                            <span id="cartCount" class="badge text-white border border-secondary rounded-circle ml-1" style="padding-bottom: 2px;">
-                                {{ \Cart::count() }}
-                            </span>
-                        </a>
-                        <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
-                            <span class="navbar-toggler-icon"></span>
-                        </button>
+
+                <div class="cof-hero-content">
+
+                    <div>
+
+                        <h1>
+                            Ofertas y <span>promociones.</span>
+                        </h1>
+
+                        <p>
+                            Encuentra oportunidades para equipar
+                            tu empresa y tus próximos proyectos.
+                        </p>
+
                     </div>
-                    <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
 
-                        <div class="navbar-nav m-auto py-2 sesion-destock d-flex align-items-center justify-content-between w-100">    
-                            <!-- Lado izquierdo: Usuario -->
-                            <div class="d-flex align-items-center">
-                                <i class="fas fa-user text-white mr-2"></i>
-
-                                @auth
-                                <div class="dropdown">
-                                    <a class="dropdown-toggle text-white" href="#" id="dropdownMenuButton1" data-toggle="dropdown" aria-expanded="false">
-                                        {{ auth::user()->name }}
-                                    </a>
-                                    <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
-                                        <li><a class="dropdown-item" href="#">Perfil</a></li>
-                                        <li><a class="dropdown-item" href="#">Mis pedidos</a></li>
-                                        <li>
-                                            <form method="POST" action="{{ route('logout') }}">
-                                                @csrf
-                                                <button type="submit" class="dropdown-item">Cerrar sesión</button>
-                                            </form>
-                                        </li>
-                                    </ul>
-                                </div>
-                                @else
-                                <a href="{{ url('login') }}" class="text-white">Iniciar sesión</a>
-                                @endauth
-                            </div>
-
-                            
-                        </div>
-
-                        <div class="navbar-nav mr-auto py-0">
-                            <a href="/" class="nav-item nav-link">Inicio</a>
-                            <a href="/store" class="nav-item nav-link">Tienda</a>
-                            <a href="/about" class="nav-item nav-link">Nosotros</a>
-                            <a href="/contact" class="nav-item nav-link">Contáctanos</a>
-                        </div>
-
-                        <a href="" class="btn btn-primary">
-                            Descargar Catálogo
-                            <i class="fa fa-download" aria-hidden="true"></i>
-                        </a>
+                    <div class="cof-hero-icon" aria-hidden="true">
+                        <i class="fas fa-tags"></i>
                     </div>
-                </nav>
-                
-            </div>
-            <div class="col-lg-3 destock" style="position: absolute; right: 0;">
-                <div id="promo-btn">
-                    <a class="btn-promo btn-secondary" href="{{ route ('ofertas')}}">Ofertas</a>
-                    <img src="img/promo.png" class="promo-tag swing">
+
                 </div>
+
             </div>
-        </div>
-    </div>
-</div>
-<!-- Navbar End -->
 
-<!-- Carousel Start -->
-<div class="banner">
-    <img src="{{ asset('storage/' . $banner->image) }}" alt="Banner" class="banner-img">
-</div>
+        </section>
 
-<style>
-    .banner {
-        width: 100%;
-        max-height: 100vh;
-        overflow: hidden; /* Oculta lo que sobresalga */
-    }
+        {{-- Banner administrable --}}
+        @if(!empty($banner->image))
 
-    .banner-img {
-        width: 100%;
-        height: auto;        /* Mantiene proporción */
-        object-fit: cover;   /* Ajusta sin deformar */
-    }
-</style>
-<!-- Carousel End -->
+            <section class="cof-banner-section">
 
-<!-- Shop Start -->
-<div class="container-fluid">
-    <div class="row px-xl-5">
-        <!-- Shop Sidebar Start -->
-        
-        <!-- Shop Product Start -->
-        <div class="col-lg-12 col-md-8">
-            <!-- Spinner oculto al principio -->
-            <div id="loadingSpinner" class="hidden absolute inset-0 flex items-center justify-center bg-white bg-opacity-75 z-10">
-                <div class="w-12 h-12 border-4 border-blue-500 border-dashed rounded-full animate-spin"></div>
+                <div class="cof-container">
+
+                    <div class="cof-banner">
+
+                        <img src="{{ asset('storage/'.$banner->image) }}"
+                            alt="Promociones de Compact Seguridad"
+                            decoding="async">
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        @endif
+
+        {{-- Catálogo de ofertas --}}
+        <section class="compact-home-products cof-catalog">
+
+            <div class="cof-container">
+
+                <div class="cof-product-area">
+
+                    <div id="loadingSpinner"
+                         class="cof-loading"
+                         role="status"
+                         hidden>
+
+                        <div class="cof-loading-circle"></div>
+
+                        <span>Cargando productos...</span>
+
+                    </div>
+
+                    <div id="productContainer"
+                         class="cof-products">
+
+                        @include('tienda.oferta-list')
+
+                    </div>
+
+                </div>
+
             </div>
-            <div class="row pb-3" id="productContainer">
-                @include('tienda.oferta-list')
-            </div>
-        </div>
-        <!-- Shop Product End -->
-    </div>
-</div>
-<!-- Shop End -->
 
+        </section>
 
-@include('general.footer')
+    </main>
 
-@push('scripts')
-<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="js/addcart.js"></script>
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-    const form = document.getElementById('filterForm');
-    const productContainer = document.getElementById('productContainer');
-    const loadingSpinner = document.getElementById('loadingSpinner');
-
-    form.addEventListener('change', function () {
-        fetchProducts();
-    });
-
-    function fetchProducts(page = 1) {
-        const formData = new FormData(form);
-        const params = new URLSearchParams(formData);
-
-        loadingSpinner.classList.remove('hidden'); // Mostrar spinner
-
-        fetch(`{{ route('store') }}?${params.toString()}&page=${page}`, {
-            headers: {
-                'X-Requested-With': 'XMLHttpRequest'
-            }
-        })
-        .then(response => response.text())
-        .then(html => {
-            productContainer.innerHTML = html;
-        })
-        .finally(() => {
-            loadingSpinner.classList.add('hidden'); // Ocultar spinner
-        });
-    }
-
-    // Paginación AJAX
-    document.addEventListener('click', function(e) {
-        if (e.target.closest('.pagination a')) {
-            e.preventDefault();
-            const url = new URL(e.target.href);
-            const page = url.searchParams.get('page');
-            fetchProducts(page);
-        }
-    });
-});
-</script>
-@endpush
+    @include('general.footer')
 
 @endsection
+
+@push('scripts')
+
+    <script src="{{ asset('js/compact-navbar.js') }}?v=1.0.0"></script>
+
+    <script src="{{ asset('js/compact-footer.js') }}?v=2.0"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script src="{{ asset('js/compact-offers.js') }}?v=1.0.0"></script>
+
+@endpush

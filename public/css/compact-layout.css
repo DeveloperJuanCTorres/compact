@@ -1,0 +1,217 @@
+/* =====================================================
+   COMPACT | FULL WIDTH PREMIUM V1
+   Sistema global de dimensiones y alineación
+   ===================================================== */
+
+:root {
+    --compact-layout-width: 1920px;
+    --compact-layout-gutter: clamp(20px, 3.5vw, 64px);
+    --compact-section-space: 64px;
+}
+
+/* =====================================================
+   NAVBAR
+   ===================================================== */
+
+.compact-header .compact-shell {
+    width: 100%;
+    max-width: var(--compact-layout-width);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--compact-layout-gutter);
+    padding-right: var(--compact-layout-gutter);
+}
+
+/* =====================================================
+   HERO BANNER
+   ===================================================== */
+
+.compact-hero-shell {
+    width: 100%;
+    max-width: var(--compact-layout-width);
+    padding-left: var(--compact-layout-gutter);
+    padding-right: var(--compact-layout-gutter);
+}
+
+/* =====================================================
+   BENEFICIOS COMERCIALES
+   ===================================================== */
+
+.compact-benefits-shell {
+    width: 100%;
+    max-width: var(--compact-layout-width);
+    padding-left: var(--compact-layout-gutter);
+    padding-right: var(--compact-layout-gutter);
+}
+
+/* =====================================================
+   CATEGORÍAS PREMIUM
+   ===================================================== */
+
+.compact-home-categories {
+    padding: var(--compact-section-space)
+             var(--compact-layout-gutter);
+}
+
+.compact-home-categories .compact-cat-container {
+    width: 100%;
+    max-width: calc(
+        var(--compact-layout-width) -
+        var(--compact-layout-gutter) * 2
+    );
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* =====================================================
+   PRODUCTOS DESTACADOS
+   ===================================================== */
+
+.compact-home-products {
+    padding: var(--compact-section-space)
+             var(--compact-layout-gutter);
+}
+
+.compact-home-products .chp-container {
+    width: 100%;
+    max-width: calc(
+        var(--compact-layout-width) -
+        var(--compact-layout-gutter) * 2
+    );
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* =====================================================
+   VENTAS CORPORATIVAS FULL WIDTH
+   ===================================================== */
+
+.compact-home-corporate {
+    width: 100%;
+    padding: 0;
+    background: #081e2c;
+}
+
+.compact-home-corporate .chc-container {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+}
+
+.compact-home-corporate .chc-panel {
+    width: 100%;
+    min-height: 480px;
+    border-radius: 0;
+    box-shadow: none;
+    grid-template-columns: 1fr 1fr;
+}
+
+.compact-home-corporate .chc-content {
+    padding: 64px var(--compact-layout-gutter);
+}
+
+.compact-home-corporate .chc-title {
+    font-size: clamp(32px, 3.2vw, 58px);
+    max-width: 780px;
+}
+
+.compact-home-corporate .chc-description {
+    max-width: 620px;
+    font-size: 16px;
+}
+
+.compact-home-corporate .chc-visual {
+    min-height: 480px;
+}
+
+.compact-home-corporate .chc-visual-card {
+    right: var(--compact-layout-gutter);
+    bottom: 32px;
+}
+
+.compact-home-corporate .chc-visual-label {
+    right: var(--compact-layout-gutter);
+    top: 32px;
+}
+
+/* =====================================================
+   PANTALLAS GRANDES
+   ===================================================== */
+
+@media (min-width: 1600px) {
+
+    .compact-home-products .chp-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .compact-home-categories .compact-cat-track {
+        grid-auto-columns: calc((100% - 96px) / 7);
+    }
+
+}
+
+/* =====================================================
+   TABLETS
+   ===================================================== */
+
+@media (max-width: 991px) {
+
+    :root {
+        --compact-layout-gutter: 24px;
+        --compact-section-space: 48px;
+    }
+
+    .compact-home-corporate .chc-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .compact-home-corporate .chc-content {
+        padding: 48px var(--compact-layout-gutter);
+    }
+
+    .compact-home-corporate .chc-visual {
+        min-height: 340px;
+    }
+
+}
+
+/* =====================================================
+   CELULARES
+   ===================================================== */
+
+@media (max-width: 575px) {
+
+    :root {
+        --compact-layout-gutter: 16px;
+        --compact-section-space: 36px;
+    }
+
+    .compact-home-corporate .chc-content {
+        padding: 36px var(--compact-layout-gutter);
+    }
+
+    .compact-home-corporate .chc-title {
+        font-size: 32px;
+    }
+
+    .compact-home-corporate .chc-description {
+        font-size: 14px;
+    }
+
+    .compact-home-corporate .chc-visual {
+        min-height: 280px;
+    }
+
+    .compact-home-corporate .chc-visual-card {
+        right: 16px;
+        bottom: 16px;
+        left: 16px;
+    }
+
+    .compact-home-corporate .chc-visual-label {
+        right: 16px;
+        top: 16px;
+    }
+
+}
