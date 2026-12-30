@@ -75,15 +75,8 @@
         </form>
 
         <div class="compact-actions">
-            @auth
-            <div class="dropdown"><button class="compact-action" type="button" data-toggle="dropdown" aria-expanded="false"><i class="far fa-user"></i><span><small>Mi cuenta</small><strong>{{ \Illuminate\Support\Str::limit(auth()->user()->name, 18) }}</strong></span></button>
-                <div class="dropdown-menu dropdown-menu-right">
-                    <form method="POST" action="{{ route('logout') }}">@csrf<button class="dropdown-item" type="submit">Cerrar sesión</button></form>
-                </div>
-            </div>
-            @else
-            <a class="compact-action" href="{{ url('login') }}" aria-label="Iniciar sesión"><i class="far fa-user"></i><span><small>Bienvenido</small><strong>Mi cuenta</strong></span></a>
-            @endauth
+            @include('general.account-menu')
+            
             <a class="compact-action compact-cart"
                 href="{{ route('cart') }}"
                 data-cco-open

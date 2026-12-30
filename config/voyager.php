@@ -12,7 +12,7 @@ return [
 
     'user' => [
         'add_default_role_on_register' => true,
-        'default_role'                 => 'user',
+        'default_role'                 => 'cliente',
         'default_avatar'               => 'users/default.png',
         'redirect'                     => '/admin',
     ],

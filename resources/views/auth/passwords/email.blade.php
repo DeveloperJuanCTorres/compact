@@ -1,47 +1,32 @@
-@extends('layouts.app')
+@extends('auth.compact-layout')
 
-@section('content')
-<div class="container">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card">
-                <div class="card-header">{{ __('Reset Password') }}</div>
+@section('title', 'Recuperar contraseña')
 
-                <div class="card-body">
-                    @if (session('status'))
-                        <div class="alert alert-success" role="alert">
-                            {{ session('status') }}
-                        </div>
-                    @endif
-
-                    <form method="POST" action="{{ route('password.email') }}">
-                        @csrf
-
-                        <div class="row mb-3">
-                            <label for="email" class="col-md-4 col-form-label text-md-end">{{ __('Email Address') }}</label>
-
-                            <div class="col-md-6">
-                                <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus>
-
-                                @error('email')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                @enderror
-                            </div>
-                        </div>
-
-                        <div class="row mb-0">
-                            <div class="col-md-6 offset-md-4">
-                                <button type="submit" class="btn btn-primary">
-                                    {{ __('Send Password Reset Link') }}
-                                </button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
+@section('auth_form')
+    <div class="cau-form-heading">
+        <div class="cau-heading-icon"><i class="fas fa-key" aria-hidden="true"></i></div>
+        <h1 id="cau-title">Recupera tu contraseña</h1>
+        <p>Ingresa el correo asociado a tu cuenta para solicitar un enlace de recuperación.</p>
     </div>
-</div>
+
+    <form method="POST" action="{{ route('password.email') }}" class="cau-form">
+        @csrf
+        <div class="cau-field">
+            <label for="email">Correo electrónico</label>
+            <div class="cau-input-wrap">
+                <i class="far fa-envelope" aria-hidden="true"></i>
+                <input id="email" name="email" type="email" placeholder="correo@ejemplo.com" value="{{ old('email') }}"
+                    required autocomplete="email" class="@error('email') cau-invalid @enderror"
+                    @error('email') aria-invalid="true" aria-describedby="email-error" @enderror>
+            </div>
+            @error('email')
+                <p id="email-error" class="cau-error" role="alert">{{ $message }}</p>
+            @enderror
+        </div>
+        <button type="submit" class="cau-primary">Enviar enlace <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+    </form>
+
+    <div class="cau-switch">
+        <a href="{{ route('login') }}" class="cau-secondary"><i class="fas fa-arrow-left" aria-hidden="true"></i> Volver a iniciar sesión</a>
+    </div>
 @endsection

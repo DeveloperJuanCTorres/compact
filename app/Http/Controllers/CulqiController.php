@@ -19,15 +19,34 @@ class CulqiController extends Controller
 
         try {
 
-            $order = Order::create([
+            // $order = Order::create([
+            //     'status' => 'PENDING',
+            //     'total' => floatval(str_replace(',', '', Cart::subtotal())),
+            //     'customer_name' => $request->nombre,
+            //     'customer_lastname' => $request->apellidos,
+            //     'customer_email' => $request->email,
+            //     'customer_phone' => $request->telefono,
+            //     'customer_address' => $request->direccion,
+            // ]);
+
+            $order = new Order([
                 'status' => 'PENDING',
-                'total' => floatval(str_replace(',', '', Cart::subtotal())),
+                'total' => floatval(
+                    str_replace(',', '', Cart::subtotal())
+                ),
                 'customer_name' => $request->nombre,
                 'customer_lastname' => $request->apellidos,
                 'customer_email' => $request->email,
                 'customer_phone' => $request->telefono,
                 'customer_address' => $request->direccion,
             ]);
+
+            // Vincular el pedido con el cliente autenticado
+            $order->user_id = $request->user()
+                ? $request->user()->id
+                : null;
+
+            $order->save();
 
             foreach (Cart::content() as $item) {
 

@@ -1,99 +1,68 @@
-@extends('layouts.app')
-<link href="{{asset('css/login.css')}}" rel="stylesheet">
-@section('content')
+@extends('auth.compact-layout')
 
-<div class="login-root">
-    <div class="box-root flex-flex flex-direction--column" style="min-height: 100vh;flex-grow: 1;">
-      <div class="loginbackground box-background--white padding-top--64">
-        <div class="loginbackground-gridContainer">
-          <div class="box-root flex-flex" style="grid-area: top / start / 8 / end;">
-            <div class="box-root" style="flex-grow: 1;">
-            </div>
-          </div>
-          <div class="box-root flex-flex" style="grid-area: 4 / 2 / auto / 5;">
-            <div class="box-root box-divider--light-all-2 animationLeftRight tans3s" style="flex-grow: 1;"></div>
-          </div>
-          <div class="box-root flex-flex" style="grid-area: 6 / start / auto / 2;">
-            <div class="box-root box-background--blue800" style="flex-grow: 1;"></div>
-          </div>
-          <div class="box-root flex-flex" style="grid-area: 7 / start / auto / 4;">
-            <div class="box-root box-background--blue animationLeftRight" style="flex-grow: 1;"></div>
-          </div>
-          <div class="box-root flex-flex" style="grid-area: 8 / 4 / auto / 6;">
-            <div class="box-root box-background--gray100 animationLeftRight tans3s" style="flex-grow: 1;"></div>
-          </div>
-          <div class="box-root flex-flex" style="grid-area: 2 / 15 / auto / end;">
-            <div class="box-root box-background--cyan200 animationRightLeft tans4s" style="flex-grow: 1;"></div>
-          </div>
-          <div class="box-root flex-flex" style="grid-area: 3 / 14 / auto / end;">
-            <div class="box-root box-background--blue animationRightLeft" style="flex-grow: 1;"></div>
-          </div>
-          <div class="box-root flex-flex" style="grid-area: 4 / 17 / auto / 20;">
-            <div class="box-root box-background--gray100 animationRightLeft tans4s" style="flex-grow: 1;"></div>
-          </div>
-          <div class="box-root flex-flex" style="grid-area: 5 / 14 / auto / 17;">
-            <div class="box-root box-divider--light-all-2 animationRightLeft tans3s" style="flex-grow: 1;"></div>
-          </div>
-        </div>
-      </div>
-      <div class="box-root padding-top--24 flex-flex flex-direction--column" style="flex-grow: 1; z-index: 9;">
-        <div class="box-root padding-top--48 padding-bottom--24 flex-flex flex-justifyContent--center">
-          <a href="/">
-            <img src="img/logo.png" width="300" alt="CompactSeguridad">
-          </a>
-        </div>
-        <div class="formbg-outer">
-          <div class="formbg">
-            <div class="formbg-inner padding-horizontal--48">
-              <form method="POST" action="{{ route('login') }}">
-                @csrf
-                <div class="field padding-bottom--24">
-                    <label for="email">Email</label>
-                    <input id="email" type="email" class="@error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus>
+@section('title', 'Iniciar sesión')
 
-                    @error('email')
-                        <span class="invalid-feedback" role="alert">
-                            <strong>{{ $message }}</strong>
-                        </span>
-                    @enderror
-                </div>
-                <div class="field padding-bottom--24">
-                    <div class="grid--50-50">
-                        <label for="password">Password</label>
-                    </div>
-                    <input id="password" type="password" class="@error('password') is-invalid @enderror" name="password" required autocomplete="current-password">
-
-                    @error('password')
-                        <span class="invalid-feedback" role="alert">
-                            <strong>{{ $message }}</strong>
-                        </span>
-                    @enderror
-                </div>
-                <div class="field field-checkbox padding-bottom--24 flex-flex align-center">
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}>
-
-                        <label class="form-check-label" for="remember">
-                            Recordarme
-                        </label>
-                    </div>
-                </div>
-                <div class="field padding-bottom--24">
-                  <input class="btn btn-primary" type="submit" name="submit" value="Iniciar Sesión">
-                </div>
-                <div class="field text-center">
-                    @if (Route::has('password.request'))
-                        <a class="btn btn-link" style="color: #044969;" href="{{ route('password.request') }}">
-                            {{ __('Forgot Your Password?') }}
-                        </a>
-                    @endif
-                </div>
-              </form>
-            </div>
-          </div>          
-        </div>
-      </div>
+@section('auth_form')
+    <div class="cau-form-heading">
+        <div class="cau-heading-icon"><i class="far fa-user" aria-hidden="true"></i></div>
+        <h1 id="cau-title">Bienvenido de nuevo</h1>
+        <p>Inicia sesión con tu cuenta de Compact Seguridad.</p>
     </div>
-  </div>
 
+    <form method="POST" action="{{ route('login') }}" class="cau-form">
+        @csrf
+
+        <div class="cau-field">
+            <label for="email">Correo electrónico</label>
+            <div class="cau-input-wrap">
+                <i class="far fa-envelope" aria-hidden="true"></i>
+                <input id="email" name="email" type="email" placeholder="correo@ejemplo.com"
+                    value="{{ old('email') }}" required autocomplete="email"
+                    class="@error('email') cau-invalid @enderror"
+                    @error('email') aria-invalid="true" aria-describedby="email-error" @enderror>
+            </div>
+            @error('email')
+                <p id="email-error" class="cau-error" role="alert">{{ $message }}</p>
+            @enderror
+        </div>
+
+        <div class="cau-field">
+            <label for="password">Contraseña</label>
+            <div class="cau-input-wrap cau-password">
+                <i class="fas fa-lock" aria-hidden="true"></i>
+                <input id="password" name="password" type="password" placeholder="Ingresa tu contraseña"
+                    required autocomplete="current-password"
+                    class="@error('password') cau-invalid @enderror"
+                    @error('password') aria-invalid="true" aria-describedby="password-error" @enderror>
+                <button type="button" class="cau-toggle" data-cau-toggle="password" aria-controls="password"
+                    aria-pressed="false" aria-label="Mostrar contraseña" hidden>
+                    <i class="far fa-eye" aria-hidden="true"></i><span>Mostrar</span>
+                </button>
+            </div>
+            @error('password')
+                <p id="password-error" class="cau-error" role="alert">{{ $message }}</p>
+            @enderror
+        </div>
+
+        <div class="cau-options">
+            <label class="cau-check" for="remember">
+                <input id="remember" name="remember" type="checkbox" value="1" {{ old('remember') ? 'checked' : '' }}>
+                <span>Recordarme</span>
+            </label>
+            @if (Route::has('password.request'))
+                <a href="{{ route('password.request') }}" class="cau-text-link">¿Olvidaste tu contraseña?</a>
+            @endif
+        </div>
+
+        <button type="submit" class="cau-primary">
+            Iniciar sesión <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        </button>
+    </form>
+
+    @if (Route::has('register'))
+        <div class="cau-switch">
+            <span>¿Aún no tienes una cuenta?</span>
+            <a href="{{ route('register') }}" class="cau-secondary">Crear mi cuenta</a>
+        </div>
+    @endif
 @endsection

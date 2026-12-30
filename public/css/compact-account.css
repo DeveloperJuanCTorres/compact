@@ -1,0 +1,150 @@
+.compact-myaccount {
+    --cma-navy: #112737;
+    --cma-dark: #0b1e2b;
+    --cma-orange: #ef8108;
+    --cma-muted: #65727d;
+    --cma-border: #e1e6ea;
+    color: var(--cma-navy);
+    background: #f4f6f8;
+    line-height: 1.55;
+}
+.compact-myaccount *, .compact-myaccount *::before, .compact-myaccount *::after { box-sizing: border-box; }
+.compact-myaccount .cma-shell { width: 100%; max-width: 1920px; margin: 0 auto; padding-inline: clamp(16px,3.5vw,68px); }
+.compact-myaccount .cma-hero {
+    background: linear-gradient(115deg,#102332,#1b3a4c);
+    color: #fff;
+    padding: 24px 0 42px;
+}
+.compact-myaccount .cma-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 13px; color: #f6b477; }
+.compact-myaccount .cma-breadcrumb a { color: #dce7ed; text-decoration: none; }
+.compact-myaccount .cma-breadcrumb i { color: #90a5b3; font-size: 10px; }
+.compact-myaccount .cma-hero-row { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-top: 28px; }
+.compact-myaccount .cma-hero h1 { color: #fff; font-size: clamp(32px,4vw,58px); font-weight: 800; letter-spacing: -.04em; line-height: 1.15; margin: 0 0 12px; }
+.compact-myaccount .cma-hero h1 span { color: #ff9c3c; }
+.compact-myaccount .cma-hero p { color: #cfdee7; margin: 0; font-size: 16px; }
+.compact-myaccount .cma-hero-icon { color: #f99530; font-size: clamp(45px,7vw,100px); opacity: .9; margin-right: 4vw; }
+.compact-myaccount .cma-layout { display: grid; grid-template-columns: minmax(240px, 294px) minmax(0,1fr); align-items: start; gap: 24px; padding-block: 32px 56px; }
+.compact-myaccount .cma-sidebar, .compact-myaccount .cma-card {
+    background: #fff; border: 1px solid var(--cma-border); border-radius: 16px;
+    box-shadow: 0 6px 22px rgba(17,39,55,.035); min-width: 0;
+}
+.compact-myaccount .cma-sidebar { padding: 18px 12px; }
+.compact-myaccount .cma-user { padding: 0 8px 18px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--cma-border); }
+.compact-myaccount .cma-avatar { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; color: #a75200; background: #fff0e0; font-size: 21px; }
+.compact-myaccount .cma-user div { min-width: 0; }
+.compact-myaccount .cma-user strong, .compact-myaccount .cma-user small { display: block; overflow-wrap: anywhere; }
+.compact-myaccount .cma-user small { color: var(--cma-muted); font-size: 12px; margin-top: 3px; }
+.compact-myaccount .cma-nav { display: grid; gap: 5px; padding: 14px 0 0; }
+.compact-myaccount .cma-nav a, .compact-myaccount .cma-logout { display: flex; gap: 12px; align-items: center; text-decoration: none; color: var(--cma-navy); background: transparent; border: 0; border-radius: 9px; padding: 12px 10px; min-height: 46px; font-size: 14px; font-weight: 600; width: 100%; text-align: left; cursor: pointer; }
+.compact-myaccount .cma-nav i:not(.cma-nav-arrow) { width: 20px; text-align: center; color: #647582; }
+.compact-myaccount .cma-nav-arrow { font-size: 10px; margin-left: auto; color: #9ca9b3; }
+.compact-myaccount .cma-nav a:hover { background: #f3f6f8; }
+.compact-myaccount .cma-nav a.is-active { background: #fff0e0; color: #8a4100; }
+.compact-myaccount .cma-nav a.is-active i { color: #a14d00; }
+.compact-myaccount .cma-nav form { border-top: 1px solid var(--cma-border); margin-top: 7px; padding-top: 7px; }
+.compact-myaccount .cma-logout, .compact-myaccount .cma-logout i { color: #a82c2c !important; }
+.compact-myaccount .cma-logout:hover { background: #fff0f0; }
+.compact-myaccount .cma-content { display: grid; gap: 22px; min-width: 0; }
+.compact-myaccount .cma-card { padding: clamp(18px,2.25vw,32px); }
+.compact-myaccount h2, .compact-myaccount h3 { color: var(--cma-navy); font-weight: 750; line-height: 1.25; overflow-wrap: anywhere; }
+.compact-myaccount h2 { font-size: clamp(21px,2.2vw,30px); margin: 0; }
+.compact-myaccount h3 { font-size: 17px; margin: 0; }
+.compact-myaccount p { color: var(--cma-muted); margin: 8px 0 0; }
+.compact-myaccount .cma-welcome { border-left: 4px solid var(--cma-orange); }
+.compact-myaccount .cma-welcome .cma-btn { margin-top: 18px; }
+.compact-myaccount .cma-btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 1px solid transparent; border-radius: 9px; min-height: 44px; padding: 10px 16px; font: inherit; font-size: 14px; font-weight: 700; line-height: 1.4; text-decoration: none; cursor: pointer; transition: background .18s, border-color .18s; text-align: center; }
+.compact-myaccount .cma-btn-primary { color: #15212b; background: var(--cma-orange); border-color: var(--cma-orange); }
+.compact-myaccount .cma-btn-primary:hover { color: #15212b; background: #ffa13c; border-color: #ffa13c; }
+.compact-myaccount .cma-btn-outline { background: #fff; border-color: #d9e0e5; color: var(--cma-navy); }
+.compact-myaccount .cma-btn-outline:hover { border-color: var(--cma-orange); color: #8a4100; }
+.compact-myaccount .cma-btn-danger { background: #fff; border-color: #f0d4d4; color: #a82c2c; }
+.compact-myaccount .cma-btn-danger:hover { background: #fff0f0; }
+.compact-myaccount a:focus-visible, .compact-myaccount button:focus-visible, .compact-myaccount input:focus-visible { outline: 3px solid #cf6c08; outline-offset: 2px; }
+.compact-myaccount .cma-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.compact-myaccount .cma-stat { display: flex; flex-direction: column; gap: 5px; align-items: flex-start; text-decoration: none; padding: clamp(14px,2vw,24px); color: var(--cma-navy); }
+.compact-myaccount .cma-stat:hover { border-color: #e8a65d; }
+.compact-myaccount .cma-stat-icon, .compact-myaccount .cma-order-icon { width: 43px; height: 43px; border-radius: 10px; display: grid; place-items: center; background: #fff1e1; color: #a14c00; font-size: 18px; flex: none; }
+.compact-myaccount .cma-stat strong { font-size: 30px; line-height: 1.3; margin-top: 7px; }
+.compact-myaccount .cma-stat span { font-size: 13px; color: var(--cma-muted); }
+.compact-myaccount .cma-section-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 21px; flex-wrap: wrap; }
+.compact-myaccount .cma-section-head p { margin: 6px 0 0; }
+.compact-myaccount .cma-link { color: #944600; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; text-decoration: none; }
+.compact-myaccount .cma-link:hover { text-decoration: underline; color: var(--cma-navy); }
+.compact-myaccount .cma-order-row { display: grid; grid-template-columns: 43px minmax(90px,1fr) minmax(140px,1.3fr) auto auto; align-items: center; gap: 14px; padding: 16px 0; border-top: 1px solid var(--cma-border); }
+.compact-myaccount .cma-order-id strong, .compact-myaccount .cma-order-id small { display: block; overflow-wrap: anywhere; }
+.compact-myaccount .cma-order-id small { color: var(--cma-muted); font-size: 12px; margin-top: 4px; }
+.compact-myaccount .cma-order-total { white-space: nowrap; font-size: 16px; }
+.compact-myaccount .cma-order-status { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; min-width: 0; }
+.compact-myaccount .cma-badge, .compact-myaccount .cma-count { display: inline-block; border-radius: 7px; background: #edf1f4; color: #435461; padding: 5px 10px; font-weight: 700; font-size: 12px; overflow-wrap: anywhere; max-width: 100%; }
+.compact-myaccount .cma-success { color: #14623c; background: #e8f6ee; }
+.compact-myaccount .cma-warning { color: #834000; background: #fff0d9; }
+.compact-myaccount .cma-danger { color: #a52b2b; background: #fceaea; }
+.compact-myaccount .cma-info { color: #175a8b; background: #e6f2fb; }
+.compact-myaccount .cma-empty { padding: 28px 8px; text-align: center; }
+.compact-myaccount .cma-empty > span { width: 66px; height: 66px; margin: 0 auto 18px; border-radius: 50%; display: grid; place-items: center; background: #fff0df; color: #a14d00; font-size: 26px; }
+.compact-myaccount .cma-empty .cma-btn { margin-top: 20px; }
+.compact-myaccount .cma-pagination { margin-top: 20px; }
+.compact-myaccount .cma-pagination .pagination { flex-wrap: wrap; margin-bottom: 0; }
+.compact-myaccount .cma-alert, .compact-myaccount .cma-notice { padding: 14px 16px; border-radius: 9px; font-size: 14px; }
+.compact-myaccount .cma-alert { background: #e7f6ee; color: #14623c; border: 1px solid #c7e7d5; }
+.compact-myaccount .cma-notice { background: #f0f4f6; color: #455965; margin: 0; }
+.compact-myaccount .cma-form-grid, .compact-myaccount .cma-address-grid, .compact-myaccount .cma-details { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+.compact-myaccount .cma-full { grid-column: 1 / -1; }
+.compact-myaccount .cma-field label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 7px; color: var(--cma-navy); }
+.compact-myaccount .cma-field input { display: block; width: 100%; border: 1px solid #d8dfe4; border-radius: 8px; background: #fff; color: var(--cma-navy); min-height: 47px; padding: 10px 13px; font: inherit; font-size: 15px; }
+.compact-myaccount .cma-field input[aria-invalid="true"] { border-color: #b82e2e; }
+.compact-myaccount .cma-error { display: block; color: #a82c2c; font-size: 13px; margin-top: 6px; }
+.compact-myaccount .cma-form-actions { border-top: 1px solid var(--cma-border); padding-top: 20px; margin-top: 24px; display: flex; justify-content: flex-end; }
+.compact-myaccount .cma-address { background: #fafbfd; border: 1px solid var(--cma-border); border-radius: 12px; padding: 18px; overflow-wrap: anywhere; }
+.compact-myaccount .cma-address-title { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; }
+.compact-myaccount .cma-address-title i { color: #a14d00; }
+.compact-myaccount .cma-address p { font-size: 14px; margin-top: 6px; }
+.compact-myaccount .cma-address-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 17px; }
+.compact-myaccount .cma-address-actions form { margin: 0; }
+.compact-myaccount .cma-order-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; border-radius: 10px; background: #f5f7f9; color: var(--cma-muted); }
+.compact-myaccount .cma-order-summary strong { font-size: 25px; color: var(--cma-navy); }
+.compact-myaccount .cma-tracking { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); list-style: none; padding: 15px 0 20px; margin: 0; }
+.compact-myaccount .cma-tracking li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; color: #63747e; font-size: 13px; overflow-wrap: anywhere; }
+.compact-myaccount .cma-tracking li:not(:last-child)::after { content: ''; position: absolute; left: calc(50% + 24px); top: 23px; width: calc(100% - 48px); height: 2px; background: #dce2e6; }
+.compact-myaccount .cma-tracking li.is-reached:not(:last-child):has(+ li.is-reached)::after { background: #e98119; }
+.compact-myaccount .cma-step-icon { position: relative; z-index: 1; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #eef2f5; color: #697a87; font-size: 18px; }
+.compact-myaccount .cma-tracking li.is-reached { color: var(--cma-navy); }
+.compact-myaccount .cma-tracking li.is-reached .cma-step-icon { background: #f08315; color: #14212b; }
+.compact-myaccount .cma-tracking li[aria-current="step"] .cma-step-icon { box-shadow: 0 0 0 5px #ffecda; }
+.compact-myaccount .cma-details { margin: 12px 0 0; }
+.compact-myaccount .cma-details div { min-width: 0; background: #f6f8fa; border-radius: 8px; padding: 12px; overflow-wrap: anywhere; }
+.compact-myaccount .cma-details dt { color: var(--cma-muted); font-size: 12px; font-weight: 600; }
+.compact-myaccount .cma-details dd { margin: 4px 0 0; font-weight: 600; }
+.compact-myaccount .cma-table-wrap { width: 100%; overflow-x: auto; }
+.compact-myaccount .cma-table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 14px; text-align: left; }
+.compact-myaccount .cma-table th, .compact-myaccount .cma-table td { padding: 13px 10px; border-bottom: 1px solid var(--cma-border); vertical-align: top; }
+.compact-myaccount .cma-table th { background: #f4f6f8; color: var(--cma-muted); font-weight: 700; }
+.compact-myaccount .cma-table th:not(:first-child), .compact-myaccount .cma-table td:not(:first-child) { text-align: right; white-space: nowrap; }
+@media (max-width: 1250px) {
+    .compact-myaccount .cma-order-row { grid-template-columns: 43px minmax(80px,1fr) minmax(100px,1fr) auto; }
+    .compact-myaccount .cma-order-row > .cma-btn { grid-column: 2 / -1; justify-self: end; }
+}
+@media (max-width: 991px) {
+    .compact-myaccount .cma-layout { grid-template-columns: 1fr; padding-block: 22px 38px; gap: 18px; }
+    .compact-myaccount .cma-sidebar { padding: 15px; }
+    .compact-myaccount .cma-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    .compact-myaccount .cma-nav a, .compact-myaccount .cma-nav form { flex: 1 1 140px; width: auto; margin: 0; padding-top: 0; border: 0; }
+    .compact-myaccount .cma-nav a { padding-top: 10px; padding-bottom: 10px; }
+    .compact-myaccount .cma-nav-arrow { display: none; }
+}
+@media (max-width: 575px) {
+    .compact-myaccount .cma-hero { padding-block: 18px 28px; }
+    .compact-myaccount .cma-hero-row { padding-top: 20px; }
+    .compact-myaccount .cma-hero-icon { display: none; }
+    .compact-myaccount .cma-stats { gap: 8px; }
+    .compact-myaccount .cma-stat { padding: 10px; }
+    .compact-myaccount .cma-stat span { font-size: 11px; }
+    .compact-myaccount .cma-stat strong { font-size: 24px; }
+    .compact-myaccount .cma-order-row { grid-template-columns: 43px minmax(0,1fr) auto; gap: 8px; }
+    .compact-myaccount .cma-order-status { grid-column: 2 / -1; grid-row: 2; }
+    .compact-myaccount .cma-order-total { grid-column: 3; grid-row: 1; font-size: 14px; }
+    .compact-myaccount .cma-order-row > .cma-btn { grid-column: 1 / -1; justify-self: stretch; }
+    .compact-myaccount .cma-form-grid, .compact-myaccount .cma-address-grid, .compact-myaccount .cma-details { grid-template-columns: 1fr; gap: 14px; }
+    .compact-myaccount .cma-form-actions .cma-btn { width: 100%; }
+    .compact-myaccount .cma-tracking li { font-size: 11px; }
+}

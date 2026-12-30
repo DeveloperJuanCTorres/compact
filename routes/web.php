@@ -22,6 +22,8 @@ use Maatwebsite\Excel\Facades\Excel;
 
 Auth::routes();
 
+require __DIR__.'/compact-account.php';
+
 Route::get('/', [App\Http\Controllers\HomeController::class, 'index']);
 Route::get('/store', [App\Http\Controllers\HomeController::class, 'store'])->name('store');
 Route::get('/ofertas', [App\Http\Controllers\HomeController::class, 'ofertas'])->name('ofertas');

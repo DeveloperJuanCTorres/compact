@@ -1,0 +1,23 @@
+/* Dropdown de cuenta. Mantiene el comportamiento Bootstrap del navbar existente. */
+.compact-header .compact-account-dropdown .compact-account-menu {
+    width:265px;
+    max-width:calc(100vw - 24px);
+    min-width:0;
+    border:1px solid #e0e6eb;
+    border-radius:12px;
+    padding:8px;
+    background:#fff;
+    box-shadow:0 14px 38px rgba(13,32,46,.17);
+    margin-top:12px;
+    color:#0d202e;
+}
+.compact-header .compact-account-menu .cam-header {display:flex;align-items:center;gap:10px;padding:13px 10px;border-bottom:1px solid #e5e9ec;margin-bottom:5px}
+.compact-header .compact-account-menu .cam-avatar {width:40px;height:40px;display:grid;place-items:center;flex:0 0 40px;border-radius:10px;background:#fff0df;color:#a85b00;font-size:18px}
+.compact-header .compact-account-menu .cam-header div {min-width:0}
+.compact-header .compact-account-menu .cam-header strong {display:block;overflow-wrap:anywhere;font-size:13px;line-height:1.5;color:#0d202e}
+.compact-header .compact-account-menu .cam-header small {color:#657580;font-size:11px}
+.compact-header .compact-account-menu .cam-item {display:flex;align-items:center;gap:11px;padding:12px 10px;border-radius:7px;white-space:normal;font-size:13px;line-height:1.5;color:#0d202e;background:transparent;min-width:0;width:100%;text-align:left}
+.compact-header .compact-account-menu .cam-item > i {flex:0 0 19px;color:#aa5a00}
+.compact-header .compact-account-menu .cam-item:hover,.compact-header .compact-account-menu .cam-item:focus,.compact-header .compact-account-menu .cam-item.cam-active {background:#fff1e2;color:#0d202e}
+.compact-header .compact-account-menu .cam-logout,.compact-header .compact-account-menu .cam-logout > i {color:#a8322a}
+.compact-header .compact-account-menu .dropdown-divider {border-top-color:#e6e9ec;margin:5px 0}
