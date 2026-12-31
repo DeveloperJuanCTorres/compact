@@ -108,4 +108,10 @@ Route::group(['prefix' => 'admin'], function () {
 
     Voyager::routes();
 
+    require base_path('routes/tygo_imports.php');
+    require base_path('routes/tygo_suppliers.php');
+    require base_path('routes/tygo_stock_alerts.php');
+    require base_path('routes/tygo_rfqs.php');
+    require base_path('routes/tygo_rfq_responses.php');
+
 });

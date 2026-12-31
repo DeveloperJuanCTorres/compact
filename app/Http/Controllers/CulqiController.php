@@ -19,16 +19,6 @@ class CulqiController extends Controller
 
         try {
 
-            // $order = Order::create([
-            //     'status' => 'PENDING',
-            //     'total' => floatval(str_replace(',', '', Cart::subtotal())),
-            //     'customer_name' => $request->nombre,
-            //     'customer_lastname' => $request->apellidos,
-            //     'customer_email' => $request->email,
-            //     'customer_phone' => $request->telefono,
-            //     'customer_address' => $request->direccion,
-            // ]);
-
             $order = new Order([
                 'status' => 'PENDING',
                 'total' => floatval(
